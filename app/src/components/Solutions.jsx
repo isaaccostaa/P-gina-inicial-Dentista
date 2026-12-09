@@ -10,7 +10,7 @@ import imgRestauracao from '../assets/restauracao.webp';
 import imgCirurgia from '../assets/cirurgia_dentista.webp';
 import imgEmergencia from '../assets/ft2.webp';
 
-// Os três primeiros são os destaques (linha de 3 no computador); os demais formam a linha de 4.
+// Ordem dos cards no carrossel: os primeiros aparecem sem a pessoa precisar rolar.
 const servicos = [
   {
     title: 'Lentes em Resina',
@@ -31,6 +31,16 @@ const servicos = [
     prefill: {
       servico: 'Clareamento',
       mensagem: 'Olá! Gostaria de entender como funciona o clareamento dental aqui na clínica e tenho interesse em agendar uma avaliação.'
+    }
+  },
+  {
+    title: 'Emergências',
+    pagina: '/servicos/urgencia-odontologica/',
+    description: 'Atendimento ágil para alívio imediato da dor e resolução de imprevistos dentais.',
+    image: imgEmergencia,
+    prefill: {
+      servico: 'Emergência',
+      mensagem: 'Olá! Estou com uma emergência odontológica. Gostaria de saber sobre a disponibilidade imediata e desejo agendar um horário o quanto antes.'
     }
   },
   {
@@ -73,16 +83,6 @@ const servicos = [
       mensagem: 'Olá! Gostaria de agendar uma avaliação para cirurgia odontológica.'
     }
   },
-  {
-    title: 'Emergências',
-    pagina: '/servicos/urgencia-odontologica/',
-    description: 'Atendimento ágil para alívio imediato da dor e resolução de imprevistos dentais.',
-    image: imgEmergencia,
-    prefill: {
-      servico: 'Emergência',
-      mensagem: 'Olá! Estou com uma emergência odontológica. Gostaria de saber sobre a disponibilidade imediata e desejo agendar um horário o quanto antes.'
-    }
-  },
 ];
 
 const handleAgendar = (prefill) => {
@@ -103,16 +103,16 @@ const handleAgendar = (prefill) => {
   }
 };
 
-function CardServico({ item, numero, destaque }) {
+function CardServico({ item, numero }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: (numero % 4) * 0.08 }}
-      className={`group snap-start shrink-0 w-[80%] sm:w-[48%] md:w-auto flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:-translate-y-1 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)] ${destaque ? 'md:col-span-4' : 'md:col-span-6 lg:col-span-3'}`}
+      transition={{ duration: 0.6, delay: Math.min(numero - 1, 3) * 0.08 }}
+      className={`group snap-start shrink-0 w-[80%] sm:w-[48%] md:w-[calc((100%-40px)/2.5)] lg:w-[calc((100%-60px)/3.5)] flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)]`}
     >
-      <div className={`relative overflow-hidden ${destaque ? 'aspect-[4/3] lg:aspect-[5/4]' : 'aspect-[4/3]'}`}>
+      <div className="relative overflow-hidden aspect-[4/3]">
         <img
           src={item.image}
           alt={item.title}
@@ -134,29 +134,28 @@ function CardServico({ item, numero, destaque }) {
         )}
       </div>
 
-      <div className={`flex flex-col flex-grow ${destaque ? 'p-6 md:p-7 xl:p-8' : 'p-6'}`}>
-        <h3 className={`font-heading font-semibold text-vinho leading-[1.1] tracking-normal mb-3 ${destaque ? 'text-[28px] xl:text-[30px]' : 'text-[26px]'}`}>
+      <div className="flex flex-col flex-grow p-6">
+        <h3 className="font-heading font-semibold text-vinho leading-[1.1] tracking-normal mb-3 text-[26px] xl:text-[28px]">
           {item.title}
         </h3>
         <p className="text-[15px] text-slate-500 leading-relaxed flex-grow">{item.description}</p>
-        <a
-          href={item.pagina}
-          className="mt-4 self-start text-[13px] font-semibold text-rose-gold-dark hover:text-vinho underline-offset-4 hover:underline transition-colors"
-        >
-          Saiba mais sobre {item.title.toLowerCase()} →
-        </a>
-
-        <div className="mt-6 pt-5 border-t border-[#F1E8E3]">
+        <div className="mt-6 pt-5 border-t border-[#F1E8E3] flex flex-col gap-3">
           <button
             type="button"
             onClick={() => handleAgendar(item.prefill)}
-            className="inline-flex items-center gap-3 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.2em] text-vinho group/cta"
+            className="btn-gold w-full py-3.5 !text-[11px]"
           >
             Agendar avaliação
-            <span className="w-8 h-8 rounded-full border border-rose-gold/60 flex items-center justify-center text-rose-gold-dark transition-all duration-300 group-hover/cta:bg-rose-gold group-hover/cta:border-rose-gold group-hover/cta:text-vinho">
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
+            <ArrowRight className="w-4 h-4" />
           </button>
+          <a
+            href={item.pagina}
+            draggable="false"
+            aria-label={`Ver mais detalhes sobre ${item.title.toLowerCase()}`}
+            className="w-full py-3 rounded-[6px] border border-rose-gold/60 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-vinho hover:bg-vinho hover:border-vinho hover:text-white transition-colors"
+          >
+            Ver mais detalhes
+          </a>
         </div>
       </div>
     </motion.article>
@@ -187,31 +186,30 @@ export default function Solutions() {
           >
             Soluções <span className="italic font-medium text-rose-gold-dark">odontológicas</span>
           </motion.h2>
-          <p className="md:hidden flex items-center justify-center gap-2 text-[13px] text-slate-500">
+          <p className="flex items-center justify-center gap-2 text-[13px] text-slate-500">
             <MoveHorizontal className="w-4 h-4 text-rose-gold-dark" />
-            Arraste para o lado e conheça cada tratamento
+            <span className="md:hidden">Arraste para o lado e conheça cada tratamento</span>
+            <span className="hidden md:inline">Use as setas ou arraste para conhecer cada tratamento</span>
           </p>
         </div>
 
-        {/* Celular: galeria de arrastar. Computador: grade com 3 destaques + 4 especialidades */}
+        {/* Galeria de arrastar com setas: no celular e no computador */}
         <div className="relative">
           <div
             ref={trilhoRef}
             {...handlers}
-            className="carrossel-casos flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pt-2 pb-8 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-12 md:gap-6 lg:gap-7 md:overflow-visible select-none md:select-auto"
+            className="carrossel-casos flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pt-2 pb-8 md:pb-10 md:cursor-grab md:active:cursor-grabbing select-none"
             style={{ scrollPaddingLeft: '1rem' }}
           >
             {servicos.map((item, i) => (
-              <CardServico key={item.title} item={item} numero={i + 1} destaque={i < 3} />
+              <CardServico key={item.title} item={item} numero={i + 1} />
             ))}
           </div>
 
-          <div className="md:hidden">
-            <SetasCarrossel progresso={progresso} mover={mover} tema="claro" topo="top-[24%]" />
-          </div>
+          <SetasCarrossel progresso={progresso} mover={mover} tema="claro" topo="top-[24%]" />
         </div>
 
-        <ProgressoCarrossel progresso={progresso} ativo={ativo} total={servicos.length} tema="claro" className="md:hidden !mt-2" />
+        <ProgressoCarrossel progresso={progresso} ativo={ativo} total={servicos.length} tema="claro" className="!mt-2" />
       </div>
     </section>
   );

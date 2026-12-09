@@ -6,6 +6,8 @@ const GAP = 20;
 export default function useCarrossel(total) {
   const trilhoRef = useRef(null);
   const arraste = useRef(null);
+  // Se o mouse arrastou a galeria, o clique ao soltar não deve abrir botões e links dos cards
+  const arrastou = useRef(false);
   const [progresso, setProgresso] = useState(0);
   const [ativo, setAtivo] = useState(0);
   const [rolavel, setRolavel] = useState(false);
@@ -40,15 +42,27 @@ export default function useCarrossel(total) {
       if (e.pointerType !== 'mouse') return;
       const el = trilhoRef.current;
       arraste.current = { x: e.clientX, scroll: el.scrollLeft };
-      el.style.scrollSnapType = 'none';
+      arrastou.current = false;
     },
     onPointerMove: (e) => {
       const a = arraste.current;
       if (!a) return;
-      trilhoRef.current.scrollLeft = a.scroll - (e.clientX - a.x);
+      const dx = e.clientX - a.x;
+      if (!arrastou.current && Math.abs(dx) > 6) {
+        arrastou.current = true;
+        trilhoRef.current.style.scrollSnapType = 'none';
+      }
+      if (arrastou.current) trilhoRef.current.scrollLeft = a.scroll - dx;
     },
     onPointerUp: () => soltar(),
     onPointerLeave: () => soltar(),
+    onClickCapture: (e) => {
+      if (!arrastou.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+      arrastou.current = false;
+    },
+    onDragStart: (e) => e.preventDefault(),
   };
 
   function soltar() {
