@@ -361,3 +361,13 @@
   .aurora, .fio-ouro { animation: none; }
   .fio-ouro { stroke-dasharray: none; opacity: 0.5; }
 }
+
+/* Tela cheia: mostra o vídeo inteiro (vertical, com faixas pretas nas laterais)
+   em vez de cortar, já que nos cards os vídeos usam object-cover */
+video:fullscreen,
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  background: #000;
+  opacity: 1 !important;
+  transform: none !important;
+}
