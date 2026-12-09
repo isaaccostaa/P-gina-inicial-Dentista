@@ -21,7 +21,7 @@ function AnimatedCounter({ from, to, duration = 2 }) {
     }
   }, [isInView, from, to, duration]);
 
-  return <span ref={ref}>{count}</span>;
+  return <span ref={ref}>{count.toLocaleString('pt-BR')}</span>;
 }
 
 export default function Hero() {
@@ -191,7 +191,7 @@ export default function Hero() {
                 >
                   <span>
                     Dentista em São Carlos · <span className="text-rose-gold-light">
-                      +<AnimatedCounter from={0} to={500} duration={2.5} />
+                      +<AnimatedCounter from={0} to={1000} duration={2.5} />
                     </span>{" "}
                     pacientes
                   </span>

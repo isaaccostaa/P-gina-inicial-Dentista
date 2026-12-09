@@ -21,7 +21,7 @@ function AnimatedCounter({ from, to, duration = 2 }) {
     }
   }, [isInView, from, to, duration]);
 
-  return <span ref={ref}>{count}</span>;
+  return <span ref={ref}>{count.toLocaleString('pt-BR')}</span>;
 }
 
 export default function AboutDoctor() {
@@ -71,7 +71,7 @@ export default function AboutDoctor() {
                   </div>
                   <div>
                     <h4 className="font-heading text-4xl font-semibold text-white">
-                      +<AnimatedCounter from={0} to={500} duration={2.5} />
+                      +<AnimatedCounter from={0} to={1000} duration={2.5} />
                     </h4>
                   </div>
                 </div>
