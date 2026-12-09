@@ -229,7 +229,7 @@ function CasosCarrossel() {
           {casos.map((caso, i) => (
             <figure
               key={caso.src}
-              className="group relative shrink-0 snap-start w-[82%] sm:w-[46%] lg:w-[calc((100%-40px)/3.25)] xl:w-[calc((100%-60px)/4.25)] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
+              className="group relative shrink-0 snap-start w-[82%] sm:w-[46%] lg:w-[calc((100%-60px)/3.5)] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
             >
               <img
                 src={caso.src}
@@ -265,7 +265,8 @@ export default function LentesResultados() {
         style={{ background: 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(218,167,140,0.14), transparent 70%)' }}
       />
 
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
+      {/* Bloco de resultados mais estreito que o resto do site: fotos e vídeo grandes demais cansam a leitura */}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         <div className="max-w-2xl mb-8 md:mb-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
