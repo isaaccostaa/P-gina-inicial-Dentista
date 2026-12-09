@@ -1,29 +1,26 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { User, Mail, MessageSquare, ChevronDown, CheckCircle2, Loader2, Phone } from 'lucide-react';
+import { User, MessageSquare, ChevronDown, CheckCircle2 } from 'lucide-react';
 import photoBg from '../assets/photo.webp';
 import PrivacyModal from './PrivacyModal';
+import { clinica } from '../data/clinica';
 
 import WhatsAppIcon from './WhatsAppIcon';
 
-const WHATSAPP_NUMBER = '5516996257573';
-// Endereço que recebe as solicitações. O FormSubmit envia um "alias" aleatório no e-mail
-// de ativação: troque o e-mail por esse alias para não deixá-lo visível no código do site.
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/isaaccostaa1402@hotmail.com';
+// O formulário não envia dados para nenhum servidor: ele só monta a mensagem e abre o
+// WhatsApp da clínica. O paciente revisa o texto e decide se envia.
+const formularioVazio = {
+  nome: '',
+  servico: 'Consulta Inicial',
+  mensagem: ''
+};
 
 export default function Scheduling() {
-  const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [aceitouPolitica, setAceitouPolitica] = useState(false);
   const [modalAberto, setModalAberto] = useState(null);
   const fecharModal = useCallback(() => setModalAberto(null), []);
-  const [formData, setFormData] = useState({
-    nome: '',
-    celular: '',
-    email: '',
-    servico: 'Consulta Inicial',
-    mensagem: ''
-  });
+  const [formData, setFormData] = useState(formularioVazio);
 
   const servicios = [
     'Consulta Inicial',
@@ -37,32 +34,15 @@ export default function Scheduling() {
     'Outros'
   ];
 
-  const formatPhone = (value) => {
-    let num = value.replace(/\D/g, '');
-    if (num.length > 11) num = num.slice(0, 11);
-    
-    if (num.length === 0) return '';
-    if (num.length <= 2) return `(${num}`;
-    if (num.length <= 7) return `(${num.slice(0, 2)}) ${num.slice(2)}`;
-    return `(${num.slice(0, 2)}) ${num.slice(2, 7)}-${num.slice(7)}`;
-  };
+  const campos = { Nome: 'nome', Servico: 'servico', Mensagem: 'mensagem' };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    if (name === 'Telefone') {
-      setFormData({ ...formData, celular: formatPhone(value) });
-    } else if (name === 'Nome') {
-      setFormData({ ...formData, nome: value });
-    } else if (name === 'Email') {
-      setFormData({ ...formData, email: value });
-    } else if (name === 'Servico') {
-      setFormData({ ...formData, servico: value });
-    } else if (name === 'Mensagem') {
-      setFormData({ ...formData, mensagem: value });
-    }
+    const campo = campos[name];
+    if (campo) setFormData(prev => ({ ...prev, [campo]: value }));
   };
 
-  // Logic to receive pre-fill events from other components
+  // Recebe o serviço e a mensagem dos botões "Agendar" das outras seções
   useEffect(() => {
     const handlePrefill = (e) => {
       if (e.detail) {
@@ -82,68 +62,23 @@ export default function Scheduling() {
     const texto = [
       `Olá, Dra. Kamille! Meu nome é ${formData.nome.trim()}.`,
       `Tenho interesse em: ${formData.servico}.`,
-      formData.mensagem.trim()
+      // As mensagens prontas dos botões começam com "Olá!"; a saudação já está na primeira linha
+      formData.mensagem.trim().replace(/^ol[áa]\s*[!,.]?\s*/i, '')
     ].filter(Boolean).join('\n');
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+    return `https://wa.me/${clinica.whatsapp}?text=${encodeURIComponent(texto)}`;
   };
 
-  const resetForm = () => {
-    setFormData({
-      nome: '',
-      celular: '',
-      email: '',
-      servico: 'Consulta Inicial',
-      mensagem: ''
-    });
-    setAceitouPolitica(false);
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSending(true);
-
     const waUrl = buildWhatsAppUrl();
-    // A aba precisa ser aberta ainda dentro do clique; depois do await o navegador
-    // (principalmente no celular) bloqueia o pop-up.
-    const waWindow = window.open('', '_blank');
+    // Abre ainda dentro do clique para o navegador não bloquear; se bloquear, abre na mesma aba
+    const waWindow = window.open(waUrl, '_blank');
+    if (waWindow) waWindow.opener = null;
+    else window.location.href = waUrl;
 
-    const abrirWhatsApp = () => {
-      if (waWindow && !waWindow.closed) {
-        waWindow.location.href = waUrl;
-      } else {
-        window.location.href = waUrl;
-      }
-    };
-
-    try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          Nome: formData.nome,
-          Telefone: formData.celular,
-          Email: formData.email,
-          Servico: formData.servico,
-          Mensagem: formData.mensagem,
-          _captcha: "false"
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Erro no envio via FormSubmit AJAX');
-      }
-    } catch (error) {
-      // Mesmo sem o e-mail, o paciente segue para o WhatsApp com os dados na mensagem
-      console.error('Erro no envio do formulário:', error);
-    }
-
-    setIsSending(false);
     setIsSuccess(true);
-    abrirWhatsApp();
-    resetForm();
+    setFormData(formularioVazio);
+    setAceitouPolitica(false);
     setTimeout(() => setIsSuccess(false), 4000);
   };
 
@@ -189,7 +124,7 @@ export default function Scheduling() {
                 viewport={{ once: true }}
                 className="text-[15px] md:text-lg text-slate-400 font-medium"
               >
-                Preencha os dados abaixo para iniciar seu atendimento personalizado.
+                Preencha os dados abaixo e continue a conversa direto no WhatsApp.
               </motion.p>
             </div>
 
@@ -207,7 +142,7 @@ export default function Scheduling() {
                 </div>
                 <input 
                   type="text" 
-                  name="Nome" 
+                  name="Nome" aria-label="Nome completo" 
                   id="input-nome-agendamento"
                   required 
                   value={formData.nome} 
@@ -215,42 +150,6 @@ export default function Scheduling() {
                   className="block w-full pl-14 pr-4 py-3.5 lg:py-4 bg-white/5 border border-white/10 rounded-2xl text-base text-white placeholder:text-[#8a99ad] outline-none focus:border-brand-light/50 focus:bg-white/[0.08] transition-all" 
                   placeholder="Seu Nome Completo" 
                 />
-              </div>
-
-              {/* Grid Celular e Email */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Campo Celular */}
-                <div className="group relative">
-                  <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                    <Phone className="h-5 w-5 text-slate-500 group-focus-within:text-brand-light transition-colors" />
-                  </div>
-                  <input 
-                    type="tel" 
-                    name="Telefone" 
-                    required 
-                    value={formData.celular} 
-                    onChange={handleInputChange}
-                    maxLength="15"
-                    className="block w-full pl-14 pr-4 py-3.5 lg:py-4 bg-white/5 border border-white/10 rounded-2xl text-base text-white placeholder:text-[#8a99ad] outline-none focus:border-brand-light/50 focus:bg-white/[0.08] transition-all" 
-                    placeholder="(XX) XXXXX-XXXX" 
-                  />
-                </div>
- 
-                {/* Campo Email */}
-                <div className="group relative">
-                  <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-slate-500 group-focus-within:text-brand-light transition-colors" />
-                  </div>
-                  <input 
-                    type="email" 
-                    name="Email" 
-                    required 
-                    value={formData.email} 
-                    onChange={handleInputChange} 
-                    className="block w-full pl-14 pr-4 py-3.5 lg:py-4 bg-white/5 border border-white/10 rounded-2xl text-base text-white placeholder:text-[#8a99ad] outline-none focus:border-brand-light/50 focus:bg-white/[0.08] transition-all" 
-                    placeholder="Seu melhor E-mail" 
-                  />
-                </div>
               </div>
 
               {/* Dropdown Serviço */}
@@ -277,13 +176,12 @@ export default function Scheduling() {
               {/* Campo Mensagem */}
               <div className="group relative">
                 <textarea 
-                  name="Mensagem" 
-                  required 
+                  name="Mensagem" aria-label="Mensagem (opcional)" 
                   rows="3"
                   value={formData.mensagem} 
                   onChange={handleInputChange} 
                   className="block w-full p-4 lg:p-5 bg-white/5 border border-white/10 rounded-[20px] md:rounded-3xl text-base text-white placeholder:text-[#8a99ad] outline-none focus:border-brand-light/50 focus:bg-white/[0.08] transition-all resize-none" 
-                  placeholder="Como podemos te ajudar?" 
+                  placeholder="Como podemos te ajudar? (opcional)" 
                 />
               </div>
 
@@ -299,22 +197,20 @@ export default function Scheduling() {
                 <span>
                   Li e concordo com a{' '}
                   <button type="button" onClick={() => setModalAberto('privacidade')} className="underline hover:text-white">Política de Privacidade</button>
-                  {' '}e autorizo o uso dos meus dados para contato sobre o atendimento.
+                  {' '}e autorizo o uso dos meus dados para contato sobre o atendimento pelo WhatsApp.
                 </span>
               </label>
 
               {/* Botão de Envio com Estados */}
               <motion.button 
-                whileHover={!isSending && !isSuccess ? { scale: 1.02 } : {}}
-                whileTap={!isSending && !isSuccess ? { scale: 0.98 } : {}}
+                whileHover={!isSuccess ? { scale: 1.02 } : {}}
+                whileTap={!isSuccess ? { scale: 0.98 } : {}}
                 type="submit" 
-                disabled={isSending || isSuccess}
+                disabled={isSuccess}
                 className="btn-gold w-full py-5 group disabled:opacity-90"
               >
-                {isSending ? (
-                  <>Enviando... <Loader2 className="w-5 h-5 animate-spin" /></>
-                ) : isSuccess ? (
-                  <>Enviado! Abrindo WhatsApp <CheckCircle2 className="w-5 h-5" /></>
+                {isSuccess ? (
+                  <>Abrindo o WhatsApp <CheckCircle2 className="w-5 h-5" /></>
                 ) : (
                   <>SOLICITAR AGENDAMENTO <WhatsAppIcon className="w-5 h-5 group-hover:scale-110 transition-transform" /></>
                 )}

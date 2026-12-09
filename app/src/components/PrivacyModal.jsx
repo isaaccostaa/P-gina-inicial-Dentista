@@ -14,7 +14,7 @@ const conteudos = {
       },
       {
         subtitulo: 'Quais dados coletamos',
-        texto: 'Pelo formulário de agendamento: nome, telefone, e-mail, o serviço de interesse e a mensagem que você escrever. Não pedimos informações de saúde no formulário; se quiser contar algo sobre o seu caso, prefira fazê-lo diretamente na consulta.'
+        texto: 'O formulário de agendamento não guarda nem envia dados para nenhum servidor: ele apenas monta uma mensagem com o seu nome, o serviço de interesse e o que você escrever, e abre o WhatsApp para você revisar e enviar. Ao conversar pelo WhatsApp, recebemos também o seu número de telefone. Não pedimos informações de saúde no formulário; se quiser contar algo sobre o seu caso, prefira fazê-lo diretamente na consulta.'
       },
       {
         subtitulo: 'Para que usamos',
@@ -22,7 +22,7 @@ const conteudos = {
       },
       {
         subtitulo: 'Com quem compartilhamos',
-        texto: 'O formulário é entregue por e-mail por meio do serviço FormSubmit, e a conversa continua no WhatsApp. Esses serviços tratam os dados somente para viabilizar o envio das mensagens.'
+        texto: 'O contato acontece pelo WhatsApp, que trata os dados somente para viabilizar a troca de mensagens. Não compartilhamos seus dados com outras empresas.'
       },
       {
         subtitulo: 'Por quanto tempo guardamos',
@@ -30,7 +30,7 @@ const conteudos = {
       },
       {
         subtitulo: 'Seus direitos (LGPD)',
-        texto: 'Você pode, a qualquer momento, pedir para confirmar, acessar, corrigir ou excluir seus dados, ou retirar o seu consentimento. Basta enviar uma mensagem pelo WhatsApp (16) 99625-7573.'
+        texto: `Você pode, a qualquer momento, pedir para confirmar, acessar, corrigir ou excluir seus dados, ou retirar o seu consentimento. Basta enviar uma mensagem pelo WhatsApp ${clinica.telefoneExibicao}.`
       }
     ]
   },

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Saídas locais que não devem ir para o repositório
+build_log.txt
+.netlify

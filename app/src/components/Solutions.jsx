@@ -66,11 +66,11 @@ const servicos = [
   {
     title: 'Cirurgia Oral',
     pagina: '/servicos/cirurgia-oral/',
-    description: 'Procedimentos cirúrgicos realizados com técnica avançada e total segurança.',
+    description: 'Procedimentos cirúrgicos, como extrações, realizados com planejamento, técnica e segurança.',
     image: imgCirurgia,
     prefill: {
       servico: 'Cirurgia',
-      mensagem: 'Olá! Vi o perfil da Dra. Kamille e tenho interesse em agendar uma avaliação clínica com ela.'
+      mensagem: 'Olá! Gostaria de agendar uma avaliação para cirurgia odontológica.'
     }
   },
   {
