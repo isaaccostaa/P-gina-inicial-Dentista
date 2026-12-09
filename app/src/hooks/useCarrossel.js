@@ -73,3 +73,15 @@ export default function useCarrossel(total) {
 
   return { trilhoRef, progresso, ativo, rolavel, mover, handlers };
 }
+
+// Degradê nas bordas da galeria: some suavemente o card cortado.
+// Como os cards encaixam pela esquerda, o corte fica à direita; só no fim da galeria ele passa para a esquerda.
+// É uma máscara (transparência), então funciona sobre qualquer fundo.
+const FADE = 'clamp(48px, 12%, 160px)';
+export function mascaraBordas(progresso) {
+  const noFim = progresso >= 0.99;
+  const esquerda = noFim ? FADE : '0px';
+  const direita = noFim ? '0px' : FADE;
+  const mascara = `linear-gradient(to right, transparent 0, #000 ${esquerda}, #000 calc(100% - ${direita}), transparent 100%)`;
+  return { maskImage: mascara, WebkitMaskImage: mascara };
+}

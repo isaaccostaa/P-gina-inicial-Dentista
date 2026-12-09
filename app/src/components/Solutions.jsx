@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, MoveHorizontal } from 'lucide-react';
-import useCarrossel from '../hooks/useCarrossel';
+import useCarrossel, { mascaraBordas } from '../hooks/useCarrossel';
 import { SetasCarrossel, ProgressoCarrossel } from './CarrosselControles';
 import imgFaceta from '../assets/lente_1.webp';
 import imgClareamento from '../assets/clareamentoz1.webp';
@@ -102,18 +102,6 @@ const handleAgendar = (prefill) => {
     setTimeout(focarNome, 800);
   }
 };
-
-// Degradê nas bordas da galeria: some suavemente o card cortado.
-// Como os cards encaixam pela esquerda, o corte fica à direita; só no fim da galeria ele passa para a esquerda.
-// É uma máscara (transparência), então funciona sobre qualquer fundo.
-const FADE = 'clamp(48px, 12%, 160px)';
-function mascaraBordas(progresso) {
-  const noFim = progresso >= 0.99;
-  const esquerda = noFim ? FADE : '0px';
-  const direita = noFim ? '0px' : FADE;
-  const mascara = `linear-gradient(to right, transparent 0, #000 ${esquerda}, #000 calc(100% - ${direita}), transparent 100%)`;
-  return { maskImage: mascara, WebkitMaskImage: mascara };
-}
 
 function CardServico({ item, numero }) {
   return (

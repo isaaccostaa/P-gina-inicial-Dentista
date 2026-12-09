@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX, Check, ArrowRight, MoveHorizontal, Play } from 'lucide-react';
-import useCarrossel from '../hooks/useCarrossel';
+import useCarrossel, { mascaraBordas } from '../hooks/useCarrossel';
 import { SetasCarrossel, ProgressoCarrossel } from './CarrosselControles';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import caso1Antes from '../assets/lentes-caso1-antes.webp';
@@ -224,7 +224,7 @@ function CasosCarrossel() {
           ref={trilhoRef}
           {...handlers}
           className="carrossel-casos flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 cursor-grab active:cursor-grabbing select-none"
-          style={{ scrollPaddingLeft: '1rem' }}
+          style={{ scrollPaddingLeft: '1rem', ...mascaraBordas(progresso) }}
         >
           {casos.map((caso, i) => (
             <figure
