@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE = 'https://drakamillevieira.onrender.com';
+const SITE = 'https://drakamillevieira.com';
 const WHATSAPP = '5516996257573';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'servicos');
 
