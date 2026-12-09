@@ -5,6 +5,29 @@ import videoMkt from '../assets/videomkt_web.mp4';
 import videoPoster from '../assets/videomkt-poster.webp';
 import WhatsAppIcon from './WhatsAppIcon';
 
+// Capa do vídeo: degradê suave embaixo, play dourado com pulso discreto e convite para assistir
+function CapaPlay({ onPlay }) {
+  return (
+    <button
+      type="button"
+      onClick={onPlay}
+      aria-label="Assistir ao vídeo da Dra. Kamille"
+      className="absolute inset-0 z-10 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-t from-[#1D0509]/80 via-[#1D0509]/10 to-transparent group/play"
+    >
+      <span className="relative flex items-center justify-center">
+        <span className="absolute w-24 h-24 rounded-full bg-rose-gold/40 animate-ping [animation-duration:2.2s]" />
+        <span className="relative w-20 h-20 md:w-24 md:h-24 rounded-full btn-gold !p-0 !gap-0 flex items-center justify-center shadow-[0_18px_45px_-10px_rgba(218,167,140,0.9)] ring-4 ring-white/70 transition-transform duration-300 group-hover/play:scale-110 group-active/play:scale-95">
+          <Play className="w-8 h-8 md:w-9 md:h-9 text-vinho fill-vinho translate-x-[3px]" />
+        </span>
+      </span>
+      <span className="absolute bottom-6 inset-x-0 text-center">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-rose-gold-light">Assista ao vídeo</span>
+        <span className="block mt-1 font-heading text-[22px] text-white">Conheça a Dra. Kamille</span>
+      </span>
+    </button>
+  );
+}
+
 export default function MarketingFeature() {
   const [isMobile, setIsMobile] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -63,7 +86,7 @@ export default function MarketingFeature() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] w-[280px] xl:w-[310px] mx-auto lg:mx-0 group"
+              className="relative rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] w-[340px] xl:w-[380px] mx-auto lg:mx-0 group ring-1 ring-black/5"
             >
               {!isMobile && (
                 <>
@@ -77,19 +100,9 @@ export default function MarketingFeature() {
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     preload="metadata"
-                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                    className="w-full h-full object-cover"
                   />
-                  {/* Play Overlay */}
-                  {!isPlaying && (
-                    <div
-                      onClick={handlePlay}
-                      className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer z-10 hover:bg-black/35 transition-all duration-300"
-                    >
-                      <div className="w-20 h-20 bg-white/95 rounded-full flex items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.35)] hover:scale-110 active:scale-95 transition-all duration-300">
-                        <Play className="w-9 h-9 text-[#1D0509] fill-[#1D0509] translate-x-[2px]" />
-                      </div>
-                    </div>
-                  )}
+                  {!isPlaying && <CapaPlay onPlay={handlePlay} />}
                 </>
               )}
             </motion.div>
@@ -169,7 +182,7 @@ export default function MarketingFeature() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="relative rounded-[28px] md:rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] max-w-[280px] sm:max-w-[340px] mx-auto group"
+                className="relative rounded-[28px] md:rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] max-w-[300px] sm:max-w-[360px] mx-auto group"
               >
                 {isMobile && (
                   <>
@@ -183,19 +196,9 @@ export default function MarketingFeature() {
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
                       preload="metadata"
-                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                      className="w-full h-full object-cover"
                     />
-                    {/* Play Overlay */}
-                    {!isPlaying && (
-                      <div
-                        onClick={handlePlay}
-                        className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer z-10 hover:bg-black/35 transition-all duration-300"
-                      >
-                        <div className="w-20 h-20 bg-white/95 rounded-full flex items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.35)] hover:scale-110 active:scale-95 transition-all duration-300">
-                          <Play className="w-9 h-9 text-[#1D0509] fill-[#1D0509] translate-x-[2px]" />
-                        </div>
-                      </div>
-                    )}
+                    {!isPlaying && <CapaPlay onPlay={handlePlay} />}
                   </>
                 )}
               </motion.div>

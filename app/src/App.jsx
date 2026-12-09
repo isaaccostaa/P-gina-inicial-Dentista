@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import AboutDoctor from './components/AboutDoctor';
@@ -15,22 +15,9 @@ import Footer from './components/Footer';
 import FloatingDecorations from './components/FloatingDecorations';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import mainBg from './assets/fundo_vinho.webp';
-import planoDeFundoElegante from './assets/plano_de_fundo_elegante.webp';
-import planoDeFundoMobile from './assets/plano_de_fundo_mobile.webp';
 import Lenis from 'lenis';
 
 function App() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   useEffect(() => {
     // Initialise Lenis smooth scroll
     const lenis = new Lenis({
@@ -91,20 +78,8 @@ function App() {
       <main className="relative z-10">
         <Hero />
         
-        {/* Unified Elegant Background Wrapper with React responsive styles */}
-        <div 
-          className="relative overflow-hidden bg-scroll md:bg-fixed"
-          style={{ 
-            backgroundImage: `url("${isMobile ? planoDeFundoMobile : planoDeFundoElegante}")`,
-            backgroundSize: isMobile ? '100% auto' : 'cover',
-            backgroundPosition: isMobile ? 'top center' : 'center',
-            backgroundRepeat: isMobile ? 'repeat' : 'no-repeat',
-            backgroundColor: '#FAF2F5'
-          }}
-        >
-          {/* Suave overlay to preserve readability and transition elegantly */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/30 to-[#FAF2F5]/60 hidden md:block pointer-events-none" />
-          
+        {/* Fundo neutro e liso, o mesmo tom claro dos Depoimentos: deixa fotos e textos em destaque */}
+        <div className="relative overflow-hidden bg-background-soft">
           <div className="relative z-10">
             <MarketingFeature />
             <Solutions />
