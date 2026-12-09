@@ -24,11 +24,12 @@ const beneficios = [
 
 // Casos da galeria de arrastar: cada foto já traz o antes (esquerda) e o depois (direita)
 const casos = [
+  // Caso mais recente primeiro
+  { src: caso6, alt: 'Lentes em resina: antes e depois, dentes amarelados e desgastados transformados em sorriso claro e harmônico' },
   { src: caso2, alt: 'Lentes em resina: antes e depois de paciente com sorriso renovado' },
   { src: caso3, alt: 'Lentes em resina: antes e depois, dentes mais claros e alinhados' },
   { src: caso4, alt: 'Lentes em resina: antes e depois, fechamento de espaços e cor uniforme' },
   { src: caso5, alt: 'Lentes em resina: antes e depois, fechamento do diastema entre os dentes da frente' },
-  { src: caso6, alt: 'Lentes em resina: antes e depois, dentes amarelados e desgastados transformados em sorriso claro e harmônico' },
 ];
 
 function agendarLentes() {
