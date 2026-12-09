@@ -27,16 +27,6 @@ function AnimatedCounter({ from, to, duration = 2 }) {
 export default function Hero() {
   return (
     <>
-      {/* GLOBAL MOBILE SHADOW STYLE */}
-      <style dangerouslySetInnerHTML={{
-        __html: `
-        @media (max-width: 767px) {
-          .mobile-text-shadow {
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-          }
-        }
-      `}} />
-
       {/* MOBILE HERO (Visible only on screens < 768px - Clean, Elegant & Institutional) */}
       <section 
         className="md:hidden pt-28 pb-10 flex flex-col w-full relative overflow-hidden"
@@ -146,24 +136,8 @@ export default function Hero() {
           <div className="hero-seda-brilho top-[88%] opacity-40" />
         </div>
 
-        {/* Mobile Background Image (Clean and professional) - for tablets */}
-        <div className="lg:hidden absolute inset-0 z-0 overflow-hidden">
-          <img
-            src={perfilImg}
-            alt=""
-            className="w-full h-full object-cover object-center"
-            style={{ objectPosition: 'center 20%' }}
-          />
-          <div
-            className="absolute inset-0 z-10"
-            style={{
-              background: 'linear-gradient(to top, #1D0509 12%, rgba(29, 5, 9, 0.4) 30%, transparent 60%)'
-            }}
-          />
-        </div>
-
         {/* Foto da doutora em painel à direita, com borda reta e fio claro (sem esfumado lateral) */}
-        <div className="hidden lg:block absolute right-0 top-0 bottom-0 lg:w-[36%] z-0 overflow-hidden border-l border-white/10">
+        <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[42%] lg:w-[36%] z-0 overflow-hidden border-l border-white/10">
           <img
             src={perfilImg}
             alt="Dra. Kamille Gallego Vieira, dentista em São Carlos"
@@ -182,7 +156,8 @@ export default function Hero() {
             <div className="flex-1 text-left z-10 px-0 md:px-0 w-full">
 
               {/* Text restricted to 70% on mobile to keep Dra. Kamille's face clear while giving titles more space */}
-              <div className="max-w-[70%] md:max-w-none">
+              {/* Tablet e notebook pequeno: texto à esquerda, foto em painel à direita, sem texto por cima do rosto */}
+              <div className="md:max-w-[54%] lg:max-w-none">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -202,7 +177,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-heading text-[52px] lg:text-[80px] xl:text-[92px] font-semibold text-white leading-[1.08] lg:leading-[0.98] mb-4 lg:mb-8 mobile-text-shadow"
+                  className="font-heading text-[50px] lg:text-[80px] xl:text-[92px] font-semibold text-white leading-[1.02] lg:leading-[0.98] mb-5 lg:mb-8"
                 >
                   Transformando <br />
                   sorrisos <br />
@@ -213,7 +188,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.2 }}
-                  className="text-[15px] lg:text-base xl:text-lg text-slate-200/90 lg:text-white/70 max-w-lg mb-4 lg:mb-10 leading-relaxed mobile-text-shadow"
+                  className="text-[15px] lg:text-base xl:text-lg text-white/75 lg:text-white/70 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                 >
                   Seu sorriso merece <strong>cuidado, atenção e confiança.</strong> Mais do que transformar sorrisos, meu propósito é devolver <strong>autoestima e segurança</strong> através de tratamentos odontológicos completos e humanizados.
                 </motion.p>
@@ -223,18 +198,18 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex flex-col sm:flex-row items-center gap-4 mt-6 md:mt-0 w-full"
+                className="flex flex-col md:items-start lg:flex-row lg:items-center gap-3 lg:gap-4 md:max-w-[54%] lg:max-w-none w-full"
               >
                 <a
                   href="#secao-agendamento"
-                  className="btn-gold w-full sm:w-auto px-6 py-5 md:px-9 group"
+                  className="btn-gold w-full md:w-[300px] lg:w-auto px-6 py-5 md:px-9 group"
                 >
                   <WhatsAppIcon className="w-5 h-5 group-hover:scale-110 transition-transform duration-500 ease-out" />
                   Agendar avaliação
                 </a>
                 <a
                   href="#sobre"
-                  className="btn-outline-light w-full sm:w-auto px-8 py-5 md:px-9"
+                  className="btn-outline-light w-full md:w-[300px] lg:w-auto px-8 py-5 md:px-9"
                 >
                   Conhecer a doutora
                 </a>
