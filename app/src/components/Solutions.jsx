@@ -103,6 +103,18 @@ const handleAgendar = (prefill) => {
   }
 };
 
+// Degradê nas bordas da galeria: some suavemente o card cortado.
+// Como os cards encaixam pela esquerda, o corte fica à direita; só no fim da galeria ele passa para a esquerda.
+// É uma máscara (transparência), então funciona sobre qualquer fundo.
+const FADE = 'clamp(48px, 12%, 160px)';
+function mascaraBordas(progresso) {
+  const noFim = progresso >= 0.99;
+  const esquerda = noFim ? FADE : '0px';
+  const direita = noFim ? '0px' : FADE;
+  const mascara = `linear-gradient(to right, transparent 0, #000 ${esquerda}, #000 calc(100% - ${direita}), transparent 100%)`;
+  return { maskImage: mascara, WebkitMaskImage: mascara };
+}
+
 function CardServico({ item, numero }) {
   return (
     <motion.article
@@ -199,7 +211,7 @@ export default function Solutions() {
             ref={trilhoRef}
             {...handlers}
             className="carrossel-casos flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pt-2 pb-8 md:pb-10 md:cursor-grab md:active:cursor-grabbing select-none"
-            style={{ scrollPaddingLeft: '1rem' }}
+            style={{ scrollPaddingLeft: '1rem', ...mascaraBordas(progresso) }}
           >
             {servicos.map((item, i) => (
               <CardServico key={item.title} item={item} numero={i + 1} />
