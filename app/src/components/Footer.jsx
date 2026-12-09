@@ -73,7 +73,7 @@ export default function Footer() {
               className="group p-6 md:p-8 rounded-[24px] md:rounded-[2rem] bg-white/[0.04] border border-white/10 hover:border-rose-gold/50 hover:bg-white/[0.07] transition-all duration-500"
             >
               <div className="w-14 h-14 rounded-2xl border border-white/10 bg-white/[0.04] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                <img src={logowhats} alt="" className="w-8 h-8 object-contain" />
+                <img src={logowhats} alt="" loading="lazy" decoding="async" className="w-8 h-8 object-contain" />
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-1">WhatsApp</h3>
               <p className="text-white/60 text-[15px] md:text-base">{clinica.telefoneExibicao}</p>
@@ -87,7 +87,7 @@ export default function Footer() {
               className="group p-6 md:p-8 rounded-[24px] md:rounded-[2rem] bg-white/[0.04] border border-white/10 hover:border-rose-gold/50 hover:bg-white/[0.07] transition-all duration-500"
             >
               <div className="w-14 h-14 rounded-2xl border border-white/10 bg-white/[0.04] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                <img src={logoinsta} alt="" className="w-9 h-9 object-contain" />
+                <img src={logoinsta} alt="" loading="lazy" decoding="async" className="w-9 h-9 object-contain" />
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-1">Instagram</h3>
               <p className="text-white/60 text-[15px] md:text-base">{clinica.instagramUsuario}</p>
@@ -133,6 +133,7 @@ export default function Footer() {
             <img
               src={logo}
               alt="Dra. Kamille Gallego Vieira"
+              loading="lazy" decoding="async"
               className="h-12 md:h-14 w-auto opacity-90 hover:opacity-100 transition-opacity"
             />
           </div>

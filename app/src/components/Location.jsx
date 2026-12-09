@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Building2 } from 'lucide-react';
 import { clinica } from '../data/clinica';
@@ -21,7 +22,25 @@ const fotosEspaco = [
   },
 ];
 
+// O mapa do Google pesa mais que o resto da página: só entra quando a pessoa chega perto dele
+function useMostrarPerto(margem = '600px') {
+  const ref = useRef(null);
+  const [mostrar, setMostrar] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || mostrar) return;
+    if (!('IntersectionObserver' in window)) { setMostrar(true); return; }
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setMostrar(true); obs.disconnect(); }
+    }, { rootMargin: margem });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [mostrar, margem]);
+  return [ref, mostrar];
+}
+
 export default function Location() {
+  const [mapaRef, mostrarMapa] = useMostrarPerto();
   return (
     <section id="localizacao" className="py-14 md:py-16 lg:py-20 relative overflow-hidden">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
@@ -130,8 +149,8 @@ export default function Location() {
             </address>
 
             {/* Mapa */}
-            <div className="w-full lg:w-[62%] h-[280px] md:h-[400px] rounded-2xl md:rounded-3xl overflow-hidden relative">
-              <iframe
+            <div ref={mapaRef} className="w-full lg:w-[62%] h-[280px] md:h-[400px] rounded-2xl md:rounded-3xl overflow-hidden relative bg-slate-100">
+              {mostrarMapa && <iframe
                 src={clinica.mapaEmbedUrl}
                 title={`Mapa: ${clinica.enderecoCompleto}`}
                 width="100%"
@@ -140,7 +159,7 @@ export default function Location() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-              />
+              />}
             </div>
 
           </div>

@@ -51,6 +51,7 @@ export default function AboutDoctor() {
                 <img
                   src={fotoKamille}
                   alt="Dra. Kamille Gallego Vieira"
+                  loading="lazy" decoding="async"
                   className="w-full h-full object-cover object-center scale-100 transition-transform duration-500 hover:scale-105"
                   style={{ objectPosition: 'center top' }}
                 />

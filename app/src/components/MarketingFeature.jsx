@@ -97,7 +97,7 @@ export default function MarketingFeature() {
                     controls={isPlaying}
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
-                    preload="metadata"
+                    preload="none"
                     className="w-full h-full object-cover"
                   />
                   {!isPlaying && <CapaPlay onPlay={handlePlay} />}
@@ -193,7 +193,7 @@ export default function MarketingFeature() {
                       controls={isPlaying}
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
-                      preload="metadata"
+                      preload="none"
                       className="w-full h-full object-cover"
                     />
                     {!isPlaying && <CapaPlay onPlay={handlePlay} />}

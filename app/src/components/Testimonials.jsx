@@ -206,9 +206,9 @@ export default function Testimonials() {
                   <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <img src={logoverification} alt="Verificado" className="w-7 h-7 object-contain ml-2" />
+              <img src={logoverification} alt="Verificado" loading="lazy" decoding="async" className="w-7 h-7 object-contain ml-2" />
             </div>
-            <img src={logoGoogle} alt="Google Reviews" className="h-8 md:h-9 object-contain mt-4 opacity-80" />
+            <img src={logoGoogle} alt="Google Reviews" loading="lazy" decoding="async" className="h-8 md:h-9 object-contain mt-4 opacity-80" />
           </motion.div>
         </div>
       </div>
@@ -253,7 +253,7 @@ export default function Testimonials() {
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <img src={logoverification} alt="Verificado" className="w-5 h-5 md:w-6 md:h-6 object-contain ml-2" />
+                <img src={logoverification} alt="Verificado" loading="lazy" decoding="async" className="w-5 h-5 md:w-6 md:h-6 object-contain ml-2" />
               </div>
               
               <p className="text-[14px] md:text-[15px] text-slate-600 mb-6 leading-relaxed flex-grow">
@@ -272,7 +272,7 @@ export default function Testimonials() {
                   <p className="font-semibold text-vinho leading-tight">{review.author}</p>
                   <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">{review.date}</p>
                 </div>
-                <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" className="h-4 ml-auto opacity-30 shrink-0" />
+                <img src={logoGoogle} alt="Google" loading="lazy" decoding="async" className="h-4 w-auto ml-auto opacity-30 shrink-0" />
               </div>
             </div>
           ))}

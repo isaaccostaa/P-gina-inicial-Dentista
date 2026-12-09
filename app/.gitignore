@@ -26,3 +26,6 @@ dist-ssr
 # Saídas locais que não devem ir para o repositório
 build_log.txt
 .netlify
+
+# Arquivos originais que o site não usa (ficam só no computador)
+originais-sem-uso/

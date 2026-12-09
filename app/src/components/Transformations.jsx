@@ -44,7 +44,8 @@ export default function Transformations() {
               <div key={index} className="w-full md:w-1/2 flex-shrink-0 group relative overflow-hidden aspect-[3/2] md:aspect-auto">
                 <img 
                   src={img} 
-                  alt={`Composição de Resultados ${index + 1}`} 
+                  alt={`Composição de Resultados ${index + 1}`}
+                  loading="lazy" decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1D0509]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end p-8">

@@ -92,7 +92,8 @@ export default function Scheduling() {
           <div className="absolute inset-0 bg-[#1D0509]/85 z-10 lg:hidden" />
           <img 
             src={photoBg} 
-            alt="Atendimento Dra. Kamille Gallego Vieira" 
+            alt="Atendimento Dra. Kamille Gallego Vieira"
+            loading="lazy" decoding="async"
             className="w-full h-full object-cover grayscale-[20%] opacity-80"
           />
         </div>
