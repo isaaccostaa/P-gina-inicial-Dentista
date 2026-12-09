@@ -14,11 +14,9 @@ function CapaPlay({ onPlay }) {
       aria-label="Assistir ao vídeo da Dra. Kamille"
       className="absolute inset-0 z-10 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-t from-[#1D0509]/80 via-[#1D0509]/10 to-transparent group/play"
     >
-      <span className="relative flex items-center justify-center">
-        <span className="absolute w-24 h-24 rounded-full bg-rose-gold/40 animate-ping [animation-duration:2.2s]" />
-        <span className="relative w-20 h-20 md:w-24 md:h-24 rounded-full btn-gold !p-0 !gap-0 flex items-center justify-center shadow-[0_18px_45px_-10px_rgba(218,167,140,0.9)] ring-4 ring-white/70 transition-transform duration-300 group-hover/play:scale-110 group-active/play:scale-95">
-          <Play className="w-8 h-8 md:w-9 md:h-9 text-vinho fill-vinho translate-x-[3px]" />
-        </span>
+      {/* Mesmo botão de play do vídeo dos resultados das lentes */}
+      <span className="play-pulso relative w-20 h-20 md:w-24 md:h-24 btn-gold !rounded-full !p-0 flex items-center justify-center transition-transform duration-300 group-hover/play:scale-110 group-active/play:scale-95">
+        <Play className="w-8 h-8 md:w-9 md:h-9 ml-1 fill-current" />
       </span>
       <span className="absolute bottom-6 inset-x-0 text-center">
         <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-rose-gold-light">Assista ao vídeo</span>
