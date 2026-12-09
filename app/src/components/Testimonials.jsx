@@ -186,7 +186,7 @@ export default function Testimonials() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-vinho mb-4 md:mb-6 leading-[1.02]"
+              className="text-[40px] lg:text-[48px] xl:text-[54px] font-semibold text-vinho mb-4 md:mb-5 leading-[1.02]"
             >
               O que dizem sobre <br />
               <span className="italic font-medium text-rose-gold-dark">nosso atendimento</span>
@@ -197,18 +197,18 @@ export default function Testimonials() {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="bg-white p-6 md:p-8 rounded-[2rem] shadow-premium border border-slate-100 flex flex-col items-center text-center w-full max-w-[280px] md:max-w-[320px] mx-auto md:mx-0 shrink-0"
+            className="bg-white p-6 rounded-[2rem] shadow-premium border border-slate-100 flex flex-col items-center text-center w-full max-w-[260px] md:max-w-[280px] mx-auto md:mx-0 shrink-0"
           >
             <div className="flex items-center gap-1 text-yellow-400 mb-2">
-              <span className="font-heading text-4xl md:text-5xl font-semibold text-vinho mr-2">5.0</span>
+              <span className="font-heading text-4xl font-semibold text-vinho mr-2">5.0</span>
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 md:w-6 md:h-6 fill-current" />
+                  <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <img src={logoverification} alt="Verificado" className="w-8 h-8 md:w-10 md:h-10 object-contain ml-2 md:ml-3" />
+              <img src={logoverification} alt="Verificado" className="w-7 h-7 object-contain ml-2" />
             </div>
-            <img src={logoGoogle} alt="Google Reviews" className="h-8 md:h-12 object-contain mt-4 md:mt-6 opacity-80" />
+            <img src={logoGoogle} alt="Google Reviews" className="h-8 md:h-9 object-contain mt-4 opacity-80" />
           </motion.div>
         </div>
       </div>
@@ -245,9 +245,9 @@ export default function Testimonials() {
           {reviewsToRender.map((review, index) => (
             <div 
               key={index}
-              className="w-[88vw] sm:w-[400px] md:w-[450px] lg:w-[380px] xl:w-[420px] flex-shrink-0 snap-center bg-white p-6 md:p-10 lg:p-6 xl:p-8 rounded-[28px] md:rounded-[3rem] border border-slate-100 shadow-premium hover:shadow-2xl transition-all duration-500 group flex flex-col"
+              className="w-[85vw] sm:w-[360px] md:w-[380px] lg:w-[320px] xl:w-[340px] flex-shrink-0 snap-center bg-white p-6 md:p-7 rounded-[28px] md:rounded-[2rem] border border-slate-100 shadow-premium hover:shadow-2xl transition-all duration-500 group flex flex-col"
             >
-              <div className="flex items-center gap-1 mb-4 md:mb-6 text-yellow-400">
+              <div className="flex items-center gap-1 mb-4 text-yellow-400">
                 <div className="flex items-center gap-1">
                   {[...Array(review.stars)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
@@ -256,12 +256,12 @@ export default function Testimonials() {
                 <img src={logoverification} alt="Verificado" className="w-5 h-5 md:w-6 md:h-6 object-contain ml-2" />
               </div>
               
-              <p className="text-[15px] md:text-base text-slate-600 mb-6 md:mb-8 leading-relaxed flex-grow">
+              <p className="text-[14px] md:text-[15px] text-slate-600 mb-6 leading-relaxed flex-grow">
                 "{review.text}"
               </p>
  
               <div className="flex items-center gap-4 mt-auto">
-                <div className="w-12 h-12 rounded-full bg-marfim flex items-center justify-center font-semibold text-rose-gold-dark text-lg overflow-hidden border border-slate-200 shrink-0">
+                <div className="w-10 h-10 rounded-full bg-marfim flex items-center justify-center font-semibold text-rose-gold-dark text-lg overflow-hidden border border-slate-200 shrink-0">
                   {review.avatar ? (
                     <img src={review.avatar} alt={review.author} loading="lazy" className="w-full h-full object-cover" />
                   ) : (
