@@ -54,16 +54,16 @@ export default function MarketingFeature() {
   return (
     <section id="diferenciais" className="pt-12 md:pt-16 lg:pt-20 pb-6 md:pb-8 bg-transparent overflow-hidden">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-14 xl:gap-16">
 
           {/* Left Column: Vertical Video (Reel Style) - HIDDEN ON MOBILE, VISIBLE ON DESKTOP */}
-          <div className="hidden lg:block lg:w-1/2 relative w-full">
+          <div className="hidden lg:block lg:w-auto lg:shrink-0 relative w-full">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] max-w-[520px] lg:max-w-[360px] xl:max-w-[400px] mx-auto lg:mx-0 group"
+              className="relative rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 aspect-[9/16] w-[280px] xl:w-[310px] mx-auto lg:mx-0 group"
             >
               {!isMobile && (
                 <>
@@ -96,7 +96,7 @@ export default function MarketingFeature() {
           </div>
 
           {/* Right Column: Content */}
-          <div className="w-full lg:w-1/2 text-left">
+          <div className="w-full lg:flex-1 lg:min-w-0 text-left">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
