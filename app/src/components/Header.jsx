@@ -82,7 +82,7 @@ export default function Header() {
               className="btn-gold hidden md:flex px-6 py-3 !text-[11px]"
             >
               <WhatsAppIcon className="w-[18px] h-[18px]" />
-              Agendar
+              Contato
             </a>
 
             <button
