@@ -131,7 +131,7 @@ export default function Hero() {
 
       {/* DESKTOP/TABLET HERO (Visible only on screens >= 768px - Kept exactly identical to original structure) */}
       <section 
-        className="hidden md:flex relative min-h-[90vh] lg:min-h-[80vh] items-center overflow-hidden pt-14 md:pt-48 lg:pt-32 pb-12 md:pb-40 lg:pb-28 w-full"
+        className="hidden md:flex relative min-h-[72vh] lg:min-h-[78vh] items-center overflow-hidden pt-16 md:pt-20 lg:pt-16 pb-16 md:pb-20 lg:pb-16 w-full"
         style={{
           background: 'linear-gradient(135deg, #1D0509 0%, #2B0810 50%, #130306 100%)'
         }}
@@ -175,8 +175,8 @@ export default function Hero() {
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1D0509]/70 to-transparent pointer-events-none" />
         </div>
 
-        <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 w-full relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
             {/* Left Content */}
             <div className="flex-1 text-left z-10 px-0 md:px-0 w-full">

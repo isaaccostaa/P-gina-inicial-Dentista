@@ -110,7 +110,7 @@ function CardServico({ item, numero }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: Math.min(numero - 1, 3) * 0.08 }}
-      className={`group snap-start shrink-0 w-[80%] sm:w-[48%] md:w-[calc((100%-40px)/2.5)] lg:w-[calc((100%-60px)/3.5)] flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)]`}
+      className={`group snap-start shrink-0 w-[80%] sm:w-[48%] md:w-[calc((100%-40px)/2.5)] lg:w-[calc((100%-60px)/3.5)] xl:w-[calc((100%-80px)/4.5)] flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)]`}
     >
       <div className="relative overflow-hidden aspect-[4/3]">
         <img
@@ -166,10 +166,10 @@ export default function Solutions() {
   const { trilhoRef, progresso, ativo, mover, handlers } = useCarrossel(servicos.length);
 
   return (
-    <section id="servicos" className="pt-8 md:pt-14 pb-12 md:pb-24 lg:pb-20 xl:pb-24 bg-transparent relative overflow-hidden">
-      <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="servicos" className="pt-10 md:pt-12 pb-10 md:pb-14 bg-transparent relative overflow-hidden">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
 
-        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

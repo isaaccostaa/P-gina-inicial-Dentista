@@ -3,7 +3,7 @@ import { Clock, Calendar, Gift, MessageSquare } from 'lucide-react';
 
 export default function HowItWorks() {
   return (
-    <section className="pt-8 md:pt-12 pb-10 md:pb-20 bg-transparent relative overflow-hidden">
+    <section className="pt-6 md:pt-10 pb-12 md:pb-16 bg-transparent relative overflow-hidden">
       {/* Fundo animado: luzes rosé gold que flutuam devagar e fios dourados que se desenham.
           Cada elemento tem um ritmo diferente, então a combinação quase nunca se repete. */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -16,15 +16,15 @@ export default function HowItWorks() {
         </svg>
       </div>
 
-      <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mx-auto mb-12 md:mb-16 px-4 text-center">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
+        <div className="max-w-3xl mx-auto mb-8 md:mb-10 px-4 text-center">
           <p className="eyebrow eyebrow-center mb-5">Experiência</p>
           <h2 className="text-[40px] lg:text-[52px] xl:text-[60px] font-semibold text-vinho leading-[1.02]">
             Como funciona o <span className="italic font-medium text-rose-gold-dark">atendimento</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}

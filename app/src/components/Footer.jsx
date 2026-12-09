@@ -31,7 +31,7 @@ export default function Footer() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-base/10 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-base/5 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/2 pointer-events-none" />
 
-      <div className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
 
         {/* Seção Principal: Fale Conosco */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20 items-start">

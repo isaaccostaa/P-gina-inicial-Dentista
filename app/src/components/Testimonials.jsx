@@ -164,14 +164,14 @@ export default function Testimonials() {
   const reviewsToRender = [...googleReviews, ...googleReviews, ...googleReviews];
 
   return (
-    <section id="depoimentos" className="py-14 md:py-24 lg:py-20 xl:py-24 bg-background-soft relative overflow-hidden">
+    <section id="depoimentos" className="py-14 md:py-16 lg:py-20 bg-background-soft relative overflow-hidden">
       <style>{`
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
         }
       `}</style>
       
-      <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 relative z-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-10 md:mb-12 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="text-center md:text-left md:flex-1">
             <motion.div

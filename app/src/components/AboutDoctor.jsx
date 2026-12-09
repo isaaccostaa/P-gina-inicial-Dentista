@@ -27,15 +27,15 @@ function AnimatedCounter({ from, to, duration = 2 }) {
 export default function AboutDoctor() {
 
   return (
-    <section id="sobre" className="py-14 md:py-32 lg:py-20 xl:py-24 relative overflow-hidden bg-gradient-to-b from-[#3F0E16] to-brand-dark">
+    <section id="sobre" className="py-14 md:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-b from-[#3F0E16] to-brand-dark">
       {/* Decorative light elements */}
       <div className="absolute top-0 right-0 w-full h-full pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-base/10 rounded-full blur-[120px]" />
       </div>
 
-      <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col-reverse lg:flex-row items-center gap-16 lg:gap-24">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
+        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
 
           {/* Left Column: Image with Decorative Elements */}
           <div className="w-full lg:w-1/2 relative">

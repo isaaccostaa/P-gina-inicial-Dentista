@@ -52,9 +52,9 @@ export default function MarketingFeature() {
   }, [isMobile]); // Re-bind observer if active element changes due to resize
 
   return (
-    <section id="diferenciais" className="pt-12 md:pt-32 pb-8 md:pb-12 bg-transparent overflow-hidden">
-      <div className="max-w-7xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+    <section id="diferenciais" className="pt-12 md:pt-16 lg:pt-20 pb-6 md:pb-8 bg-transparent overflow-hidden">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
           {/* Left Column: Vertical Video (Reel Style) - HIDDEN ON MOBILE, VISIBLE ON DESKTOP */}
           <div className="hidden lg:block lg:w-1/2 relative w-full">
@@ -128,7 +128,7 @@ export default function MarketingFeature() {
             </motion.p>
 
             {/* Feature Cards Grid */}
-            <div className="grid md:grid-cols-2 gap-6 mb-12">
+            <div className="grid md:grid-cols-2 gap-6 mb-8 md:mb-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
