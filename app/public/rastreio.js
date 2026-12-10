@@ -8,10 +8,10 @@
 
   var CHAVE = 'cookies-escolha';
   function lerEscolha() {
-    try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
+    try { return localStorage.getItem(CHAVE); } catch { return null; }
   }
   function gravarEscolha(valor) {
-    try { localStorage.setItem(CHAVE, valor); } catch (e) { /* navegação privada */ }
+    try { localStorage.setItem(CHAVE, valor); } catch { /* navegação privada */ }
   }
 
   window.dataLayer = window.dataLayer || [];

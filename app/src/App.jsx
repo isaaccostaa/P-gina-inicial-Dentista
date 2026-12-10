@@ -60,7 +60,22 @@ function App() {
     };
     document.addEventListener('click', handleAnchorClick);
 
+    // Links de fora com âncora (ex.: drakamillevieira.com/#servicos no Perfil da Empresa):
+    // o navegador procura a seção antes do React montar a página, então rolamos aqui.
+    let hashTimer;
+    const hash = window.location.hash;
+    if (hash && hash.length > 1 && hash !== '#privacidade') {
+      const irParaHash = () => {
+        let alvo = null;
+        try { alvo = document.querySelector(hash); } catch { /* hash inválido */ }
+        if (alvo) lenis.scrollTo(alvo, { offset: -80, immediate: true });
+      };
+      hashTimer = setTimeout(irParaHash, 150);
+      window.addEventListener('load', irParaHash, { once: true });
+    }
+
     return () => {
+      clearTimeout(hashTimer);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       window.lenis = null;
