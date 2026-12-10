@@ -5,6 +5,9 @@
   // Preencher quando a ação de conversão "Clique no WhatsApp" for criada no Google Ads:
   var ADS = 'AW-18579221181'; // conta Google Ads da Dra. Kamille
   var ADS_WHATSAPP = 'AW-18579221181/7RAACPatyskdEL3VoZtF'; // conversão "Clique no WhatsApp"
+  // Gerenciador de Tags (conta da Dra. Kamille; a agência tem acesso). O GA4 e a conversão acima já
+  // são enviados por este arquivo: se a agência recriar essas tags no GTM, retirar daqui para não contar em dobro.
+  var GTM = 'GTM-5GBNT92J';
 
   var CHAVE = 'cookies-escolha';
   function lerEscolha() {
@@ -42,6 +45,12 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4;
     document.head.appendChild(s);
+    if (GTM) {
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+      document.head.appendChild(g);
+    }
   }
   eventos.forEach(function (ev) { window.addEventListener(ev, carregarTag, { capture: true, passive: true }); });
   function depoisDeAbrir() { setTimeout(carregarTag, 3500); }
@@ -51,6 +60,8 @@
   // Cada clique que leva ao WhatsApp conta como contato (GA4) e conversão (Google Ads).
   window.registrarWhatsapp = function (origem) {
     gtag('event', 'clique_whatsapp', { origem: origem || 'link', pagina: location.pathname });
+    // Mesmo clique como evento do Gerenciador de Tags (acionador "Evento personalizado: clique_whatsapp")
+    window.dataLayer.push({ event: 'clique_whatsapp', origem: origem || 'link', pagina: location.pathname });
     if (ADS_WHATSAPP) gtag('event', 'conversion', { send_to: ADS_WHATSAPP });
   };
   document.addEventListener('click', function (e) {
