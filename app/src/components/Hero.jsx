@@ -66,7 +66,7 @@ export default function Hero() {
             sorrisos <br />
             <span className="italic font-medium text-rose-gold">em São Carlos</span>
             {/* Faz parte do título para o Google ler "dentista" e "lentes/facetas em resina" no H1 */}
-            <span className="eyebrow eyebrow-dark eyebrow-center !text-[10px] !tracking-[0.16em] !gap-2 font-sans not-italic mt-5 !flex justify-center flex-wrap text-center leading-normal">Dentista · Lentes e facetas em resina</span>
+            <span className="eyebrow eyebrow-dark eyebrow-center !text-[10px] !tracking-[0.16em] !gap-2 font-sans not-italic mt-5 !flex justify-center flex-wrap text-center leading-normal">Dentista · Lentes em resina (facetas)</span>
           </motion.h1>
 
           {/* 3. Texto de apoio (Subtexto menor e elegante) */}
