@@ -3,8 +3,8 @@
 (function () {
   var GA4 = 'G-3E8EQEC751';
   // Preencher quando a ação de conversão "Clique no WhatsApp" for criada no Google Ads:
-  var ADS = ''; // ex.: 'AW-123456789'
-  var ADS_WHATSAPP = ''; // ex.: 'AW-123456789/AbCdEfGhIj'
+  var ADS = 'AW-18579221181'; // conta Google Ads da Dra. Kamille
+  var ADS_WHATSAPP = 'AW-18579221181/7RAACPatyskdEL3VoZtF'; // conversão "Clique no WhatsApp"
 
   var CHAVE = 'cookies-escolha';
   function lerEscolha() {
