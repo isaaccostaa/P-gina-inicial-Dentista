@@ -58,13 +58,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="font-heading text-[44px] font-semibold text-white leading-[1.02] text-center mb-5"
+            className="font-heading text-[44px] font-semibold text-white leading-[1.02] text-center mb-6"
           >
             Transformando <br />
             sorrisos <br />
             <span className="italic font-medium text-rose-gold">em São Carlos</span>
+            {/* Faz parte do título para o Google ler "dentista" e "lentes/facetas em resina" no H1 */}
+            <span className="eyebrow eyebrow-dark eyebrow-center !text-[10px] !tracking-[0.16em] !gap-2 font-sans not-italic mt-5 !flex justify-center flex-wrap text-center leading-normal">Dentista · Lentes e facetas em resina</span>
           </motion.h1>
-          <p className="eyebrow eyebrow-dark eyebrow-center !text-[10px] mb-6">Dentista · Lentes em resina</p>
 
           {/* 3. Texto de apoio (Subtexto menor e elegante) */}
           <motion.p

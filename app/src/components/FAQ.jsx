@@ -16,7 +16,7 @@ export default function FAQ() {
     },
     {
       question: "Quais tratamentos odontológicos a clínica oferece?",
-      answer: "Realizamos tratamentos estéticos, preventivos e restauradores, incluindo lentes em resina, clareamento dental, limpeza profissional, restaurações, tratamento endodôntico (canal) e atendimentos de urgência."
+      answer: "Realizamos tratamentos estéticos, preventivos e restauradores, incluindo lentes em resina (também chamadas de facetas em resina), clareamento dental de consultório e caseiro, limpeza profissional, restaurações em resina, tratamento de canal, cirurgias como extração de siso e atendimentos de urgência, no Medical Center, em São Carlos."
     },
     {
       question: "Os procedimentos são realizados com planejamento personalizado?",

@@ -15,7 +15,7 @@ const servicos = [
   {
     title: 'Lentes em Resina',
     pagina: '/servicos/lentes-em-resina/',
-    description: 'Procedimento estético realizado com resinas de alta qualidade para proporcionar harmonia, naturalidade e equilíbrio ao sorriso.',
+    description: 'Também chamadas de facetas em resina: procedimento estético com resinas de alta qualidade para proporcionar harmonia, naturalidade e equilíbrio ao sorriso.',
     image: imgFaceta,
     resultados: true,
     prefill: {
