@@ -22,7 +22,11 @@ const conteudos = {
       },
       {
         subtitulo: 'Com quem compartilhamos',
-        texto: 'O contato acontece pelo WhatsApp, que trata os dados somente para viabilizar a troca de mensagens. Não compartilhamos seus dados com outras empresas.'
+        texto: 'O contato acontece pelo WhatsApp, que trata os dados somente para viabilizar a troca de mensagens. Não vendemos nem repassamos seus dados de contato a outras empresas.'
+      },
+      {
+        subtitulo: 'Cookies e medição de visitas',
+        texto: 'Usamos o Google Analytics e o Google Ads para entender como o site é usado (páginas vistas, de onde veio a visita e cliques no botão do WhatsApp) e medir o resultado dos nossos anúncios. Essas ferramentas usam cookies e dados de navegação, sem nome, telefone ou mensagens. Você pode recusar no aviso de cookies ao entrar no site ou, a qualquer momento, apagando os dados do site no seu navegador e escolhendo "Recusar".'
       },
       {
         subtitulo: 'Por quanto tempo guardamos',

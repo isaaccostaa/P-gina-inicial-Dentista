@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import PrivacyModal from './PrivacyModal';
@@ -21,6 +21,14 @@ const tratamentos = [
 export default function Footer() {
   const [modalAberto, setModalAberto] = useState(null);
   const fecharModal = useCallback(() => setModalAberto(null), []);
+
+  // O aviso de cookies (public/rastreio.js) abre a política por evento ou pelo endereço /#privacidade
+  useEffect(() => {
+    const abrir = () => setModalAberto('privacidade');
+    if (window.location.hash === '#privacidade') abrir();
+    window.addEventListener('abrir-privacidade', abrir);
+    return () => window.removeEventListener('abrir-privacidade', abrir);
+  }, []);
   const whatsappLink = `https://wa.me/${clinica.whatsapp}`;
   const instagramLink = clinica.instagram;
   const address = clinica.enderecoCompleto;

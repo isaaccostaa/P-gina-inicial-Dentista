@@ -71,6 +71,8 @@ export default function Scheduling() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const waUrl = buildWhatsAppUrl();
+    // Conta como contato no Analytics/Google Ads (public/rastreio.js)
+    window.registrarWhatsapp?.(`formulario: ${formData.servico}`);
     // Abre ainda dentro do clique para o navegador não bloquear; se bloquear, abre na mesma aba
     const waWindow = window.open(waUrl, '_blank');
     if (waWindow) waWindow.opener = null;
