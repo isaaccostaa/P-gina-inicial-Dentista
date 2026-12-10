@@ -30,10 +30,23 @@
   gtag('config', GA4);
   if (ADS) gtag('config', ADS);
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4;
-  document.head.appendChild(s);
+  // A tag do Google pesa no celular: carrega depois que a página abre (ou no primeiro toque/rolagem).
+  // Os comandos acima ficam na fila (dataLayer) e são enviados assim que ela chega, então nada se perde.
+  var carregada = false;
+  var eventos = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+  function carregarTag() {
+    if (carregada) return;
+    carregada = true;
+    eventos.forEach(function (ev) { window.removeEventListener(ev, carregarTag, true); });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4;
+    document.head.appendChild(s);
+  }
+  eventos.forEach(function (ev) { window.addEventListener(ev, carregarTag, { capture: true, passive: true }); });
+  function depoisDeAbrir() { setTimeout(carregarTag, 3500); }
+  if (document.readyState === 'complete') depoisDeAbrir();
+  else window.addEventListener('load', depoisDeAbrir);
 
   // Cada clique que leva ao WhatsApp conta como contato (GA4) e conversão (Google Ads).
   window.registrarWhatsapp = function (origem) {
@@ -73,6 +86,7 @@
       var link = e.target.closest('a');
       if (link && naInicial) {
         e.preventDefault();
+        window.privacidadePendente = true; // se o rodapé ainda não montou, ele abre ao montar
         window.dispatchEvent(new Event('abrir-privacidade'));
         return;
       }

@@ -257,9 +257,8 @@ function pagina(s) {
   <meta property="og:image" content="${SITE}/servicos/img/${s.imagem}" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fontes/fontes.css" />
   <link rel="stylesheet" href="/servicos/estilo.css" />
   <script src="/rastreio.js"></script>
   <script type="application/ld+json">${JSON.stringify(dados)}</script>

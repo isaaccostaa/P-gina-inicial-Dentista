@@ -32,14 +32,13 @@ export default function Header() {
 
   return (
     <header
-      className={`transition-all duration-500 border-b border-white/5 shadow-2xl py-0`}
+      className={`transition-all duration-500 border-b border-white/5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] py-0`}
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 9999,
-        backgroundColor: '#1D0509',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)'
+        // Fundo sólido: o desfoque (backdrop-filter) não aparecia e pesava muito no celular
+        backgroundColor: '#1D0509'
       }}
     >
       {/* Luz Atmosférica Superior */}
@@ -54,6 +53,8 @@ export default function Header() {
           <a href="#" onClick={voltarAoTopo} className="flex items-center py-3" aria-label="Voltar ao topo">
             <img
               src={logo}
+              width={600}
+              height={210}
               alt="Dra. Kamille Gallego Vieira"
               loading="eager"
               decoding="async"

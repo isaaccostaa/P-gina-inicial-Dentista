@@ -29,11 +29,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fontes sem travar a primeira pintura da página -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    <!-- Fontes hospedadas no próprio site (sem esperar o Google): o título já nasce com a fonte certa -->
+    <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/cormorant-italico.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fontes/fontes.css" />
 
     <!-- Medição (Google Analytics 4 / Google Ads) e aviso de cookies: ver public/rastreio.js -->
     <script src="/rastreio.js"></script>

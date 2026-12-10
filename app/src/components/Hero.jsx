@@ -35,19 +35,21 @@ export default function Hero() {
         }}
       >
         {/* Atmosfera de Luz Premium */}
-        <div className="absolute top-[10%] left-[-20%] w-[60%] h-[40%] rounded-full bg-[#B5526C]/10 blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-[20%] right-[-25%] w-[70%] h-[40%] rounded-full bg-[#8B3B4B]/15 blur-[120px] pointer-events-none" />
+        <div className="absolute top-[10%] left-[-20%] w-[60%] h-[40%] pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(181,82,108,0.10), rgba(181,82,108,0.050) 45%, transparent)' }} />
+        <div className="absolute bottom-[20%] right-[-25%] w-[70%] h-[40%] pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(139,59,75,0.15), rgba(139,59,75,0.075) 45%, transparent)' }} />
 
         <div className="max-w-md mx-auto px-6 w-full flex flex-col items-center z-10">
           {/* 1. Logo no topo - Premium, centralizado e com destaque */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ scale: 0.95 }}
+            animate={{ scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="w-full flex justify-center mb-10"
           >
             <img
               src={logo}
+              width={600}
+              height={210}
               alt="Dra. Kamille Gallego Vieira"
               className="w-[250px] max-w-[80%] mx-auto object-contain"
             />
@@ -55,8 +57,8 @@ export default function Hero() {
 
           {/* 2. Título grande centralizado com destaque serifado/itálico em Dourado/Bege */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="font-heading text-[44px] font-semibold text-white leading-[1.02] text-center mb-6"
           >
@@ -69,8 +71,8 @@ export default function Hero() {
 
           {/* 3. Texto de apoio (Subtexto menor e elegante) */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-[14px] text-white/75 text-center leading-relaxed mb-8 max-w-[340px]"
           >
@@ -79,8 +81,8 @@ export default function Hero() {
 
           {/* 4. Botão principal */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="w-full flex justify-center mb-10"
           >
@@ -103,6 +105,8 @@ export default function Hero() {
             <div className="relative w-full rounded-[2.5rem] overflow-hidden">
               <img
                 src={perfilImg}
+              width={1100}
+              height={1451}
                 alt="Dra. Kamille Gallego Vieira, dentista em São Carlos"
                 fetchPriority="high"
                 className="w-full h-auto object-cover border border-white/5 object-center"
@@ -141,6 +145,8 @@ export default function Hero() {
         <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[42%] lg:w-[36%] z-0 overflow-hidden border-l border-white/10">
           <img
             src={perfilImg}
+              width={1100}
+              height={1451}
             alt="Dra. Kamille Gallego Vieira, dentista em São Carlos"
             fetchPriority="high"
             className="w-full h-full object-cover select-none pointer-events-none"
@@ -160,8 +166,8 @@ export default function Hero() {
               {/* Tablet e notebook pequeno: texto à esquerda, foto em painel à direita, sem texto por cima do rosto */}
               <div className="md:max-w-[54%] lg:max-w-none">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ y: 20 }}
+                  animate={{ y: 0 }}
                   transition={{ duration: 0.6 }}
                   className="eyebrow eyebrow-dark mb-4 md:mb-7"
                 >
@@ -175,8 +181,8 @@ export default function Hero() {
 
                 <motion.p
                   aria-hidden="true"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ y: 30 }}
+                  animate={{ y: 0 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className="font-heading text-[50px] lg:text-[80px] xl:text-[92px] font-semibold text-white leading-[1.02] lg:leading-[0.98] mb-5 lg:mb-8"
                 >
@@ -186,8 +192,8 @@ export default function Hero() {
                 </motion.p>
 
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ y: 20 }}
+                  animate={{ y: 0 }}
                   transition={{ duration: 0.7, delay: 0.2 }}
                   className="text-[15px] lg:text-base xl:text-lg text-white/75 lg:text-white/70 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                 >
@@ -196,8 +202,8 @@ export default function Hero() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 20 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
                 className="flex flex-col md:items-start lg:flex-row lg:items-center gap-3 lg:gap-4 md:max-w-[54%] lg:max-w-none w-full"
               >

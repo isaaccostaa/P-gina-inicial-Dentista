@@ -28,7 +28,7 @@ export default function FAQ() {
     <section id="faq" className="pt-12 md:pt-16 pb-14 md:pb-16 lg:pb-20 bg-[#1D0509] relative overflow-hidden">
       {/* Decoração sutil de fundo */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-base/5 rounded-full blur-[120px]" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px]" style={{ background: 'radial-gradient(closest-side, rgba(107,45,58,0.05), rgba(107,45,58,0.025) 45%, transparent)' }} />
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

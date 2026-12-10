@@ -34,8 +34,8 @@ export function SetasCarrossel({ progresso, mover, tema = 'escuro', topo = 'top-
 // Linha de progresso + contador "01 / 04"
 export function ProgressoCarrossel({ progresso, ativo, total, tema = 'escuro', className = '' }) {
   const trilho = tema === 'escuro' ? 'bg-white/15' : 'bg-vinho/10';
-  const texto = tema === 'escuro' ? 'text-white/50' : 'text-vinho/40';
-  const destaque = tema === 'escuro' ? 'text-rose-gold-light' : 'text-rose-gold-dark';
+  const texto = tema === 'escuro' ? 'text-white/60' : 'text-vinho/65';
+  const destaque = tema === 'escuro' ? 'text-rose-gold-light' : 'text-[#8A5541]';
 
   return (
     <div className={`mt-6 flex items-center gap-5 ${className}`}>

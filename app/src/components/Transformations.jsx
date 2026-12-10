@@ -9,7 +9,7 @@ export default function Transformations() {
     <section id="transformacoes" className="pt-14 md:pt-16 lg:pt-20 pb-0 bg-[#1D0509] relative overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand-base/10 rounded-full blur-[150px]" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px]" style={{ background: 'radial-gradient(closest-side, rgba(107,45,58,0.10), rgba(107,45,58,0.050) 45%, transparent)' }} />
       </div>
 
       <div className="w-full relative z-10">

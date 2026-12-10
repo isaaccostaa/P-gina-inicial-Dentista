@@ -24,8 +24,8 @@ export default function Footer() {
 
   // O aviso de cookies (public/rastreio.js) abre a política por evento ou pelo endereço /#privacidade
   useEffect(() => {
-    const abrir = () => setModalAberto('privacidade');
-    if (window.location.hash === '#privacidade') abrir();
+    const abrir = () => { window.privacidadePendente = false; setModalAberto('privacidade'); };
+    if (window.location.hash === '#privacidade' || window.privacidadePendente) abrir();
     window.addEventListener('abrir-privacidade', abrir);
     return () => window.removeEventListener('abrir-privacidade', abrir);
   }, []);
@@ -36,8 +36,8 @@ export default function Footer() {
   return (
     <footer id="contato" className="bg-[#1D0509] text-white pt-12 md:pt-20 pb-24 md:pb-12 relative overflow-hidden border-t border-white/10">
       {/* Efeitos de iluminação de fundo */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-base/10 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-base/5 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] translate-x-1/3 -translate-y-1/2 pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(107,45,58,0.10), rgba(107,45,58,0.050) 45%, transparent)' }} />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] -translate-x-1/3 translate-y-1/2 pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(107,45,58,0.05), rgba(107,45,58,0.025) 45%, transparent)' }} />
 
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
 
@@ -140,6 +140,8 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <img
               src={logo}
+              width={600}
+              height={210}
               alt="Dra. Kamille Gallego Vieira"
               loading="lazy" decoding="async"
               className="h-12 md:h-14 w-auto opacity-90 hover:opacity-100 transition-opacity"

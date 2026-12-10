@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import AboutDoctor from './components/AboutDoctor';
@@ -17,7 +17,32 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import mainBg from './assets/fundo_vinho.webp';
 import Lenis from 'lenis';
 
+// Monta as seções de baixo uma por vez, quando o navegador está livre, para o topo aparecer
+// rápido e o celular não travar. Qualquer toque/tecla/rolagem monta tudo na hora,
+// e links com âncora (ex.: /#servicos) já abrem com a página inteira.
+const TOTAL_SECOES = 12;
+function useMontagemGradual(total) {
+  const [montadas, setMontadas] = useState(() => (window.location.hash.length > 1 ? total : 0));
+
+  useEffect(() => {
+    if (montadas >= total) return undefined;
+    const ocioso = window.requestIdleCallback || ((cb) => setTimeout(cb, 60));
+    const cancelar = window.cancelIdleCallback || clearTimeout;
+    const id = ocioso(() => setMontadas((n) => Math.min(total, n + 1)), { timeout: 1200 });
+    const tudo = () => setMontadas(total);
+    const eventos = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    eventos.forEach((ev) => window.addEventListener(ev, tudo, { passive: true, once: true }));
+    return () => {
+      cancelar(id);
+      eventos.forEach((ev) => window.removeEventListener(ev, tudo));
+    };
+  }, [montadas, total]);
+
+  return montadas;
+}
+
 function App() {
+  const montadas = useMontagemGradual(TOTAL_SECOES);
   useEffect(() => {
     // Initialise Lenis smooth scroll
     const lenis = new Lenis({
@@ -85,33 +110,35 @@ function App() {
 
   return (
     <div 
-      className="min-h-screen bg-cover bg-center bg-fixed relative z-0"
+      className="min-h-screen bg-cover bg-center md:bg-fixed relative z-0"
       style={{ backgroundImage: `url('${mainBg}')` }}
     >
-      <FloatingDecorations />
+      {montadas >= 12 && <FloatingDecorations />}
       <Header />
       <main className="relative z-10">
         <Hero />
         
         {/* Fundo neutro e liso, o mesmo tom claro dos Depoimentos: deixa fotos e textos em destaque */}
-        <div className="relative overflow-hidden bg-background-soft">
-          <div className="relative z-10">
-            <MarketingFeature />
-            <Solutions />
-            <LentesResultados />
-            <HowItWorks />
+        {montadas >= 1 && (
+          <div className="relative overflow-hidden bg-background-soft">
+            <div className="relative z-10">
+              <MarketingFeature />
+              {montadas >= 2 && <Solutions />}
+              {montadas >= 3 && <LentesResultados />}
+              {montadas >= 4 && <HowItWorks />}
+            </div>
           </div>
-        </div>
+        )}
 
-        <AboutDoctor />
+        {montadas >= 5 && <AboutDoctor />}
 
-        <Testimonials />
-        <Location />
-        <Transformations />
-        <FAQ />
-        <Scheduling />
+        {montadas >= 6 && <Testimonials />}
+        {montadas >= 7 && <Location />}
+        {montadas >= 8 && <Transformations />}
+        {montadas >= 9 && <FAQ />}
+        {montadas >= 10 && <Scheduling />}
       </main>
-      <Footer />
+      {montadas >= 11 && <Footer />}
       <FloatingWhatsApp />
     </div>
   );

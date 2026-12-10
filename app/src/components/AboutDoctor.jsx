@@ -30,8 +30,8 @@ export default function AboutDoctor() {
     <section id="sobre" className="py-14 md:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-b from-[#3F0E16] to-brand-dark">
       {/* Decorative light elements */}
       <div className="absolute top-0 right-0 w-full h-full pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-base/10 rounded-full blur-[120px]" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px]" style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.05), rgba(255,255,255,0.025) 45%, transparent)' }} />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px]" style={{ background: 'radial-gradient(closest-side, rgba(107,45,58,0.10), rgba(107,45,58,0.050) 45%, transparent)' }} />
       </div>
 
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">

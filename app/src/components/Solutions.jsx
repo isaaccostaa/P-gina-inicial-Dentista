@@ -186,7 +186,7 @@ export default function Solutions() {
           >
             Soluções <span className="italic font-medium text-rose-gold-dark">odontológicas</span>
           </motion.h2>
-          <p className="flex items-center justify-center gap-2 text-[13px] text-slate-500">
+          <p className="flex items-center justify-center gap-2 text-[13px] text-slate-600">
             <MoveHorizontal className="w-4 h-4 text-rose-gold-dark" />
             <span className="md:hidden">Arraste para o lado e conheça cada tratamento</span>
             <span className="hidden md:inline">Use as setas ou arraste para conhecer cada tratamento</span>
