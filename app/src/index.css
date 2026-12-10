@@ -130,7 +130,7 @@
     font-weight: 600;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--color-rose-gold-dark);
+    color: #8A5541; /* rosé escuro com contraste suficiente em fundo claro */
   }
 
   .eyebrow::before,

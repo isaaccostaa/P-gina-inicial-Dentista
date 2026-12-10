@@ -11,7 +11,6 @@ function CapaPlay({ onPlay }) {
     <button
       type="button"
       onClick={onPlay}
-      aria-label="Assistir ao vídeo da Dra. Kamille"
       className="absolute inset-0 z-10 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-t from-[#1D0509]/80 via-[#1D0509]/10 to-transparent group/play"
     >
       {/* Mesmo botão de play do vídeo dos resultados das lentes */}

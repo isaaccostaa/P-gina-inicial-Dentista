@@ -20,9 +20,83 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/fontes/fontes.css" />
+  <style>
+/* Fontes do Google (licença OFL) hospedadas no próprio site: só o subconjunto latino */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fontes/cormorant-italico.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fontes/cormorant-italico.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fontes/cormorant.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fontes/cormorant.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fontes/cormorant.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fontes/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fontes/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fontes/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fontes/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
   <link rel="stylesheet" href="/servicos/estilo.css" />
-  <script src="/rastreio.js"></script>
+  <script src="/rastreio.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://drakamillevieira.com/servicos/cirurgia-oral/#pagina","url":"https://drakamillevieira.com/servicos/cirurgia-oral/","name":"Cirurgia oral e extração de siso em São Carlos | Dra. Kamille Gallego Vieira","description":"Cirurgia oral em São Carlos, como extração de dentes e de siso, com planejamento e segurança. Dra. Kamille Gallego Vieira, Medical Center. Agende sua avaliação pelo WhatsApp.","inLanguage":"pt-BR","about":{"@type":"MedicalProcedure","name":"Cirurgia oral"},"provider":{"@id":"https://drakamillevieira.com/#consultorio"},"breadcrumb":{"@id":"https://drakamillevieira.com/servicos/cirurgia-oral/#trilha"}},{"@type":"BreadcrumbList","@id":"https://drakamillevieira.com/servicos/cirurgia-oral/#trilha","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://drakamillevieira.com/"},{"@type":"ListItem","position":2,"name":"Cirurgia oral","item":"https://drakamillevieira.com/servicos/cirurgia-oral/"}]},{"@type":"Dentist","@id":"https://drakamillevieira.com/#consultorio","name":"Dra. Kamille Gallego Vieira - Dentista em São Carlos","url":"https://drakamillevieira.com/","telephone":"+55-16-99625-7573","address":{"@type":"PostalAddress","streetAddress":"R. Maestro João Seppe, 900 - Medical Center","addressLocality":"São Carlos","addressRegion":"SP","postalCode":"13561-180","addressCountry":"BR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Preciso de exame antes da cirurgia?","acceptedAnswer":{"@type":"Answer","text":"Em muitos casos, sim. A dentista pode pedir uma radiografia ou outro exame para planejar o procedimento com segurança."}},{"@type":"Question","name":"Como é o pós-operatório?","acceptedAnswer":{"@type":"Answer","text":"Você recebe orientações por escrito sobre alimentação, higiene e repouso. Seguir essas orientações faz toda a diferença na recuperação."}},{"@type":"Question","name":"Todo siso precisa ser extraído?","acceptedAnswer":{"@type":"Answer","text":"Não. A necessidade depende da posição do dente e dos sintomas, e é definida na avaliação."}},{"@type":"Question","name":"Extração de siso dói?","acceptedAnswer":{"@type":"Answer","text":"O procedimento é feito com anestesia, então não deve doer durante a cirurgia. Nos dias seguintes, é comum algum desconforto e inchaço, controlados com as orientações e medicamentos indicados."}},{"@type":"Question","name":"Quanto tempo leva a recuperação da extração de siso?","acceptedAnswer":{"@type":"Answer","text":"Varia conforme a posição do dente e o organismo de cada pessoa. Em geral, o desconforto maior acontece nos primeiros dias. Seguir as orientações ajuda na recuperação."}}]}]}</script>
 </head>
 <body>

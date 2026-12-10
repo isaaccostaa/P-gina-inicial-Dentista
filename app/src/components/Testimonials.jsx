@@ -208,7 +208,7 @@ export default function Testimonials() {
               </div>
               <img src={logoverification} alt="Verificado" loading="lazy" decoding="async" className="w-7 h-7 object-contain ml-2" />
             </div>
-            <img src={logoGoogle} alt="Google Reviews" loading="lazy" decoding="async" className="h-8 md:h-9 object-contain mt-4 opacity-80" />
+            <img src={logoGoogle} width={171} height={96} alt="Google Reviews" loading="lazy" decoding="async" className="h-8 md:h-9 object-contain mt-4 opacity-80" />
           </motion.div>
         </div>
       </div>
@@ -272,7 +272,7 @@ export default function Testimonials() {
                   <p className="font-semibold text-vinho leading-tight">{review.author}</p>
                   <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">{review.date}</p>
                 </div>
-                <img src={logoGoogle} alt="Google" loading="lazy" decoding="async" className="h-4 w-auto ml-auto opacity-30 shrink-0" />
+                <img src={logoGoogle} width={171} height={96} alt="Google" loading="lazy" decoding="async" className="h-4 w-auto ml-auto opacity-30 shrink-0" />
               </div>
             </div>
           ))}
