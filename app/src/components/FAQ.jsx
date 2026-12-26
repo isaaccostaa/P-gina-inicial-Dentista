@@ -12,7 +12,7 @@ export default function FAQ() {
     },
     {
       question: "A clínica realiza avaliação antes de indicar o tratamento?",
-      answer: "Sim, toda jornada começa com um Check-up Digital minucioso. Analisamos sua saúde bucal, alinhamento e estética facial para criar um plano de tratamento 100% personalizado."
+      answer: "Sim. Todo tratamento começa com uma avaliação completa. Analisamos sua saúde bucal, o alinhamento dos dentes e a estética do rosto para criar um plano de tratamento personalizado."
     },
     {
       question: "Quais tratamentos odontológicos a clínica oferece?",
