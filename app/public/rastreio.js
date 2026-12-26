@@ -5,8 +5,7 @@
   // Preencher quando a ação de conversão "Clique no WhatsApp" for criada no Google Ads:
   var ADS = 'AW-18579221181'; // conta Google Ads da Dra. Kamille
   var ADS_WHATSAPP = 'AW-18579221181/7RAACPatyskdEL3VoZtF'; // conversão "Clique no WhatsApp"
-  // Preencher quando existir no Google Ads uma conversão própria para o clique em "Ligar agora":
-  var ADS_TELEFONE = '';
+  var ADS_TELEFONE = 'AW-18579221181/25sICOvBudUdEL3VoZtF'; // conversão "Ligar agora"
   // Gerenciador de Tags (conta da Dra. Kamille; a agência tem acesso). O GA4 e a conversão acima já
   // são enviados por este arquivo: se a agência recriar essas tags no GTM, retirar daqui para não contar em dobro.
   var GTM = 'GTM-5GBNT92J';
