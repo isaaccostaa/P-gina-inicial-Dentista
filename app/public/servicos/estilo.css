@@ -47,9 +47,14 @@ h2 em { color: var(--rose-escuro); }
 /* Capa */
 .capa { background: linear-gradient(135deg, #1D0509 0%, #2B0810 55%, #130306 100%); color: #fff; padding: 40px 0 56px; }
 .capa-grade { display: grid; gap: 32px; align-items: center; }
-.trilha { display: flex; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 24px; }
+.trilha { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 24px; }
 .trilha a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
 .trilha a:hover { color: var(--rose-claro); }
+.voltar { display: inline-flex; align-items: center; gap: 12px; }
+.voltar-seta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(218, 167, 140, 0.45); border-radius: 50%; color: var(--rose); transition: background-color 0.3s ease, border-color 0.3s ease; }
+.voltar-seta svg { transition: transform 0.3s ease; }
+.voltar:hover .voltar-seta { border-color: var(--rose); background: rgba(218, 167, 140, 0.12); }
+.voltar:hover .voltar-seta svg { transform: translateX(-3px); }
 .rotulo { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rose); }
 .rotulo::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
 .capa h1 { font-size: clamp(40px, 7vw, 66px); color: #fff; }

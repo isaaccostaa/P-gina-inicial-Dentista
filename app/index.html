@@ -116,7 +116,7 @@
     <!-- Medição (Google Analytics 4 / Google Ads) e aviso de cookies: ver public/rastreio.js -->
     <script src="/rastreio.js" defer></script>
 
-    <!-- Dados estruturados: devem bater com o Perfil da Empresa no Google (nome, endereço e telefone) -->
+    <!-- Dados estruturados: devem bater com o Perfil da Empresa no Google (nome, endereço, telefone e horário) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -137,6 +137,12 @@
             "addressRegion": "SP",
             "postalCode": "13561-180",
             "addressCountry": "BR"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
           },
           "areaServed": { "@type": "City", "name": "São Carlos" },
           "sameAs": ["https://www.instagram.com/dra.kamillevieira/"],

@@ -36,7 +36,7 @@ const servicos = [
   {
     title: 'Emergências',
     pagina: '/servicos/urgencia-odontologica/',
-    description: 'Atendimento ágil para alívio imediato da dor e resolução de imprevistos dentais.',
+    description: 'Atendimento de urgência 24 horas e resolução de imprevistos dentais.',
     image: imgEmergencia,
     prefill: {
       servico: 'Emergência',

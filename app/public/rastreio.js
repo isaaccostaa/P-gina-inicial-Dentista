@@ -5,6 +5,8 @@
   // Preencher quando a ação de conversão "Clique no WhatsApp" for criada no Google Ads:
   var ADS = 'AW-18579221181'; // conta Google Ads da Dra. Kamille
   var ADS_WHATSAPP = 'AW-18579221181/7RAACPatyskdEL3VoZtF'; // conversão "Clique no WhatsApp"
+  // Preencher quando existir no Google Ads uma conversão própria para o clique em "Ligar agora":
+  var ADS_TELEFONE = '';
   // Gerenciador de Tags (conta da Dra. Kamille; a agência tem acesso). O GA4 e a conversão acima já
   // são enviados por este arquivo: se a agência recriar essas tags no GTM, retirar daqui para não contar em dobro.
   var GTM = 'GTM-5GBNT92J';
@@ -64,12 +66,20 @@
     window.dataLayer.push({ event: 'clique_whatsapp', origem: origem || 'link', pagina: location.pathname });
     if (ADS_WHATSAPP) gtag('event', 'conversion', { send_to: ADS_WHATSAPP });
   };
+  // Clique em link tel: (botão "Ligar agora"), medido do mesmo jeito, com nome próprio.
+  function registrarTelefone(origem) {
+    gtag('event', 'clique_telefone', { origem: origem, pagina: location.pathname });
+    window.dataLayer.push({ event: 'clique_telefone', origem: origem, pagina: location.pathname });
+    if (ADS_TELEFONE) gtag('event', 'conversion', { send_to: ADS_TELEFONE });
+  }
   document.addEventListener('click', function (e) {
     var alvo = e.target;
-    var link = alvo && alvo.closest ? alvo.closest('a[href*="wa.me/"]') : null;
+    var link = alvo && alvo.closest ? alvo.closest('a[href*="wa.me/"], a[href^="tel:"]') : null;
     if (!link) return;
     var texto = (link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim();
-    window.registrarWhatsapp(texto.slice(0, 60) || 'link');
+    var origem = texto.slice(0, 60) || 'link';
+    if (link.protocol === 'tel:') registrarTelefone(origem);
+    else window.registrarWhatsapp(origem);
   }, true);
 
   // Aviso de cookies (LGPD): a medição fica ligada, e quem recusar desliga.

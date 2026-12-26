@@ -7,12 +7,12 @@
 
 export default {
   'urgencia-odontologica': {
-    tituloPagina: 'Urgência odontológica e dor de dente em São Carlos',
+    tituloPagina: 'Dentista 24 Horas em São Carlos',
     descricao: 'Dor de dente, dente quebrado ou inchaço? Atendimento de urgência odontológica em São Carlos com a Dra. Kamille Gallego Vieira, no Medical Center, Jardim Paraíso. Fale pelo WhatsApp.',
     sobreTitulo: ['Dentista para urgência', 'em São Carlos'],
     sobre: [
       'Uma dor de dente forte, um dente que quebrou numa mordida ou um inchaço que apareceu de repente costumam acontecer na hora em que menos se espera. Nesses casos, procurar um dentista rapidamente ajuda a aliviar a dor e evita que o problema aumente.',
-      'O atendimento de urgência odontológica é feito no Medical Center, no Jardim Paraíso, em São Carlos. Pelo WhatsApp você conta o que está sentindo e recebe o horário disponível mais próximo. As causas mais comuns de dor são cárie profunda, inflamação do nervo do dente, problemas na gengiva, dente do siso inflamado e fraturas.',
+      'O atendimento de urgência odontológica é feito no Medical Center, no Jardim Paraíso, em São Carlos. Pelo WhatsApp você conta o que está sentindo e já combina o seu atendimento, a qualquer hora. As causas mais comuns de dor são cárie profunda, inflamação do nervo do dente, problemas na gengiva, dente do siso inflamado e fraturas.',
       'Depois que a dor é controlada, a Dra. Kamille explica o que causou o problema e, se for necessário, planeja o tratamento definitivo, como uma restauração, um tratamento de canal ou outro procedimento indicado para o seu caso.',
     ],
     cuidadosTitulo: ['Enquanto espera', 'o atendimento'],

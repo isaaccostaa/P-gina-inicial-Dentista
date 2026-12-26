@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Building2 } from 'lucide-react';
+import { MapPin, Navigation, Building2, Clock } from 'lucide-react';
 import { clinica } from '../data/clinica';
 import fotoConsultorio from '../assets/espaco-consultorio.webp';
 import fotoPredio from '../assets/espaco-predio.webp';
@@ -134,6 +134,16 @@ export default function Location() {
                     {clinica.bairro}<br />
                     {clinica.cidade}, {clinica.cep}
                   </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full border border-rose-gold/40 flex items-center justify-center shrink-0">
+                  <Clock className="w-[18px] h-[18px] text-rose-gold" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-gold">Horário</p>
+                  <p className="text-white text-[15px] mt-1">Aberto 24 horas</p>
                 </div>
               </div>
 

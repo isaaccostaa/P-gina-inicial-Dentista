@@ -15,6 +15,7 @@ import Footer from './components/Footer';
 import FloatingDecorations from './components/FloatingDecorations';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import mainBg from './assets/fundo_vinho.webp';
+import { ArrowRight } from 'lucide-react';
 import Lenis from 'lenis';
 
 // Monta as seções de baixo uma por vez, quando o navegador está livre, para o topo aparecer
@@ -114,6 +115,14 @@ function App() {
       style={{ backgroundImage: `url('${mainBg}')` }}
     >
       {montadas >= 12 && <FloatingDecorations />}
+      {/* Faixa do topo: leva quem está com dor direto para a página de urgência */}
+      <a
+        href="/servicos/urgencia-odontologica/"
+        className="relative z-10 flex items-center justify-center gap-2 min-h-11 px-4 bg-rose-gold text-vinho text-[12px] font-bold uppercase tracking-[0.18em] hover:bg-rose-gold-light transition-colors"
+      >
+        Urgência 24 horas
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </a>
       <Header />
       <main className="relative z-10">
         <Hero />

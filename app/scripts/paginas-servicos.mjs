@@ -2,7 +2,8 @@
 // São HTML puro (sem React) para o Google ler tudo de primeira.
 // Para mudar textos: edite a lista "servicos" abaixo e rode  `npm run paginas`.
 // Campos opcionais: "chamada" (texto do bloco final) e "alt" (descrição da foto),
-// usados quando a página não deve citar a doutora pelo nome.
+// usados quando a página não deve citar a doutora pelo nome; "ligar: true" troca
+// o botão "Agendar pelo site" por "Ligar agora" (urgência).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,7 @@ import extras from './conteudo-servicos.mjs';
 
 const SITE = 'https://drakamillevieira.com';
 const WHATSAPP = '5516996257573';
+const LIGAR = 'tel:+5516996257573';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'servicos');
 
 const clinica = {
@@ -26,10 +28,11 @@ const servicos = [
   {
     slug: 'urgencia-odontologica',
     nome: 'Urgência odontológica',
-    titulo: 'Urgência odontológica em São Carlos',
+    titulo: 'Dentista 24 horas e urgência odontológica em São Carlos',
+    ligar: true,
     descricao: 'Dor de dente, dente quebrado ou inchaço? Atendimento de urgência odontológica em São Carlos com a Dra. Kamille Gallego Vieira, no Medical Center. Fale pelo WhatsApp.',
     imagem: 'urgencia.webp',
-    lead: 'Dor de dente, dente quebrado, restauração que caiu ou inchaço no rosto não podem esperar. Fale com a gente pelo WhatsApp para verificar o horário disponível mais próximo.',
+    lead: 'Dor de dente, dente quebrado, restauração que caiu ou inchaço no rosto não podem esperar. Atendimento 24 horas, incluindo domingos e feriados. Ligue ou chame no WhatsApp.',
     quando: [
       'Dor de dente forte ou que não passa com o tempo',
       'Dente quebrado, trincado ou lascado após uma batida',
@@ -42,9 +45,9 @@ const servicos = [
     faq: [
       ['O que fazer com dor de dente enquanto não chego ao consultório?', 'Evite mastigar do lado dolorido e alimentos muito quentes, frios ou doces, e mantenha a região limpa com escovação suave. Não coloque remédios sobre o dente ou a gengiva. Entre em contato pelo WhatsApp para ser atendido o quanto antes.'],
       ['Dente quebrado tem conserto?', 'Na maioria dos casos, sim. Dependendo do tamanho da fratura, o dente pode ser reconstruído com resina ou precisar de outro tratamento. Guarde o fragmento, se encontrar, e procure atendimento rápido.'],
-      ['Como agendar um atendimento de urgência?', 'Envie uma mensagem pelo WhatsApp contando o que está sentindo. A equipe verifica a agenda e informa o primeiro horário disponível.'],
+      ['Como agendar um atendimento de urgência?', 'Ligue ou envie uma mensagem a qualquer hora, contando o que está sentindo.'],
     ],
-    mensagem: 'Olá! Estou com uma urgência odontológica e gostaria de saber o horário disponível mais próximo.',
+    mensagem: 'Olá! Estou com uma urgência odontológica e preciso de atendimento.',
   },
   {
     slug: 'lentes-em-resina',
@@ -188,6 +191,14 @@ for (const s of servicos) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const iconeWhats = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.49-8.4Z"/></svg>';
+const iconeFone = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
+function botoesCapa(s) {
+  const whats = (classe, texto) => `<a class="${classe}" href="${wa(s.mensagem)}" target="_blank" rel="noopener noreferrer">${iconeWhats}<span>${texto}</span></a>`;
+  return s.ligar
+    ? [`<a class="botao" href="${LIGAR}">${iconeFone}<span>Ligar agora</span></a>`, whats('botao-contorno', 'WhatsApp')]
+    : [whats('botao', 'Agendar pelo WhatsApp'), '<a class="botao-contorno" href="/#secao-agendamento">Agendar pelo site</a>'];
+}
 
 function pagina(s) {
   const url = `${SITE}/servicos/${s.slug}/`;
@@ -227,6 +238,12 @@ function pagina(s) {
           addressRegion: 'SP',
           postalCode: '13561-180',
           addressCountry: 'BR',
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
         },
       },
       {
@@ -337,7 +354,7 @@ function pagina(s) {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-  <link rel="stylesheet" href="/servicos/estilo.css" />
+  <link rel="stylesheet" href="/servicos/estilo.css?v=2" />
   <script src="/rastreio.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(dados)}</script>
 </head>
@@ -353,13 +370,12 @@ function pagina(s) {
     <section class="capa">
       <div class="caixa capa-grade">
         <div>
-          <nav class="trilha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>${esc(s.nome)}</span></nav>
+          <nav class="trilha" aria-label="Você está em"><a class="voltar" href="/" aria-label="Voltar para o Início"><span class="voltar-seta" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>Início</a><span aria-hidden="true">/</span><span>${esc(s.nome)}</span></nav>
           <p class="rotulo">Dentista em São Carlos</p>
           <h1>${esc(s.titulo.replace(' em São Carlos', ''))} <em>em São Carlos</em></h1>
           <p class="lead">${esc(s.lead)}</p>
           <div class="acoes">
-            <a class="botao" href="${wa(s.mensagem)}" target="_blank" rel="noopener noreferrer">${iconeWhats}<span>Agendar pelo WhatsApp</span></a>
-            <a class="botao-contorno" href="/#secao-agendamento">Agendar pelo site</a>
+            ${botoesCapa(s).join('\n            ')}
           </div>
         </div>
         <img class="capa-foto" src="/servicos/img/${s.imagem}" alt="${esc(s.alt || `${s.nome} - ${clinica.nome}`)}" width="900" height="675" fetchpriority="high" />
