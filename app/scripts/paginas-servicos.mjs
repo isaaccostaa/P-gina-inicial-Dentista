@@ -30,7 +30,7 @@ const servicos = [
     nome: 'Urgência odontológica',
     titulo: 'Dentista 24 horas e urgência odontológica em São Carlos',
     ligar: true,
-    descricao: 'Dor de dente, dente quebrado ou inchaço? Atendimento de urgência odontológica em São Carlos com a Dra. Kamille Gallego Vieira, no Medical Center. Fale pelo WhatsApp.',
+    descricao: 'Dentista 24 horas em São Carlos, incluindo domingos e feriados. Dor de dente, dente quebrado ou inchaço? Ligue ou chame a Dra. Kamille no WhatsApp.',
     imagem: 'urgencia.webp',
     lead: 'Dor de dente, dente quebrado, restauração que caiu ou inchaço no rosto não podem esperar. Dentista 24 horas, incluindo domingos e feriados. Ligue ou chame no WhatsApp.',
     quando: [
