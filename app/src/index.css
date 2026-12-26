@@ -60,6 +60,10 @@
     html {
       font-size: 13.5px !important;
     }
+    /* Abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
   }
 
   body {
@@ -261,6 +265,10 @@
 /* Galeria de casos: rolagem lateral sem barra visível */
 .carrossel-casos {
   scrollbar-width: none;
+  /* Só rola para o lado: sem isto a faixa também rolava na vertical e, no Android,
+     prendia o dedo e esticava o card em vez de rolar a página */
+  overflow-y: hidden;
+  overscroll-behavior-x: none;
 }
 .carrossel-casos::-webkit-scrollbar {
   display: none;

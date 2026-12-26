@@ -26,7 +26,7 @@ const conteudos = {
       },
       {
         subtitulo: 'Cookies e medição de visitas',
-        texto: 'Usamos o Google Analytics e o Google Ads para entender como o site é usado (páginas vistas, de onde veio a visita e cliques no botão do WhatsApp) e medir o resultado dos nossos anúncios. Essas ferramentas usam cookies e dados de navegação, sem nome, telefone ou mensagens. Você pode recusar no aviso de cookies ao entrar no site ou, a qualquer momento, apagando os dados do site no seu navegador e escolhendo "Recusar".'
+        texto: 'Usamos o Google Analytics e o Google Ads para entender como o site é usado (páginas vistas, de onde veio a visita e cliques nos botões de WhatsApp e de ligar) e medir o resultado dos nossos anúncios. Essas ferramentas usam cookies e dados de navegação, sem nome, telefone ou mensagens. Você pode recusar no aviso de cookies ao entrar no site ou, a qualquer momento, apagando os dados do site no seu navegador e escolhendo "Recusar".'
       },
       {
         subtitulo: 'Por quanto tempo guardamos',
@@ -117,7 +117,7 @@ export default function PrivacyModal({ aberto, onFechar }) {
               {conteudo.secoes.map((secao) => (
                 <div key={secao.subtitulo}>
                   <h3 className="font-bold text-slate-900 mb-1">{secao.subtitulo}</h3>
-                  <p className="text-[15px] leading-relaxed">{secao.texto}</p>
+                  <p className="text-[14px] md:text-[15px] leading-relaxed">{secao.texto}</p>
                 </div>
               ))}
             </div>

@@ -121,7 +121,7 @@ export default function MarketingFeature() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-vinho leading-[1.02] mb-6 md:mb-8"
+              className="text-[34px] md:text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-vinho leading-[1.02] mb-6 md:mb-8"
             >
               Naturalidade, <br />
               tecnologia e <span className="italic font-medium text-rose-gold-dark">harmonia.</span>
@@ -132,7 +132,7 @@ export default function MarketingFeature() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-[16px] md:text-lg text-slate-500 leading-relaxed mb-8 md:mb-12 max-w-2xl"
+              className="text-[15px] md:text-lg text-slate-500 leading-relaxed mb-8 md:mb-12 max-w-2xl"
             >
               Unimos tecnologia, estética e planejamento personalizado para proporcionar tratamentos realizados com precisão, naturalidade e atenção em cada detalhe.
             </motion.p>

@@ -45,7 +45,7 @@ export default function FAQ() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[42px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.02] mb-6 md:mb-8"
+            className="text-[34px] md:text-[42px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.02] mb-6 md:mb-8"
           >
             Perguntas frequentes
           </motion.h2>
@@ -65,7 +65,7 @@ export default function FAQ() {
                 className="w-full text-left px-5 md:px-8 lg:px-6 xl:px-8 py-4 md:py-6 lg:py-5 xl:py-6 flex items-center justify-between focus:outline-none"
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
               >
-                <span className="text-[16px] md:text-lg font-medium text-white pr-8 leading-snug">
+                <span className="text-[15px] md:text-lg font-medium text-white pr-8 leading-snug">
                   {faq.question}
                 </span>
                 <motion.div

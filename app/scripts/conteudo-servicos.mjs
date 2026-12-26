@@ -59,7 +59,7 @@ export default {
     sobreTitulo: ['Clareamento de consultório', 'ou caseiro?'],
     sobre: [
       'O clareamento dental deixa os dentes mais claros usando géis clareadores próprios para uso odontológico. Existem duas formas principais de fazer o tratamento, e elas também podem ser combinadas.',
-      'No clareamento de consultório, o gel é aplicado pela dentista, com proteção da gengiva, durante a consulta. No clareamento caseiro, você recebe moldeiras feitas sob medida para os seus dentes e aplica o gel em casa, seguindo o tempo e a frequência indicados. Nos dois casos, o acompanhamento profissional é o que garante segurança e conforto.',
+      'No clareamento de consultório, o gel é aplicado pela dentista, com proteção da gengiva, durante a consulta. No clareamento caseiro, você recebe moldeiras feitas sob medida para os seus dentes e aplica o gel em casa, seguindo o tempo e a frequência indicados. Nos dois casos, o acompanhamento profissional é essencial para a segurança e o conforto.',
       'Antes de clarear, a Dra. Kamille verifica se há cáries, restaurações antigas ou gengiva inflamada, que precisam ser tratadas primeiro. Vale lembrar que o clareamento atua no dente natural: restaurações, lentes em resina e próteses não mudam de cor, e isso é considerado no planejamento.',
     ],
     cuidadosTitulo: ['Cuidados durante e depois', 'do clareamento'],

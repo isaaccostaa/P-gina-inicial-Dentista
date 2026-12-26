@@ -99,7 +99,7 @@ export default function AboutDoctor() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-[40px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.02] mb-3"
+              className="text-[33px] md:text-[40px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.02] mb-3"
             >
               Dra. Kamille Gallego Vieira
             </motion.h2>
@@ -130,7 +130,7 @@ export default function AboutDoctor() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="space-y-5 text-[15px] lg:text-base text-white/70 leading-relaxed mb-8 md:mb-10"
+              className="space-y-5 text-[14px] md:text-[15px] lg:text-base text-white/70 leading-relaxed mb-8 md:mb-10"
             >
               <p>
                 Atuo em Odontologia Estética e no cuidado da saúde bucal. Meu objetivo é realçar a beleza do seu sorriso sem apagar a sua identidade: resultados que parecem seus, nunca artificiais.

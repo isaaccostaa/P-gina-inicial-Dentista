@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, MoveHorizontal } from 'lucide-react';
+import { ArrowRight, MoveHorizontal, Phone } from 'lucide-react';
 import useCarrossel, { mascaraBordas } from '../hooks/useCarrossel';
 import { SetasCarrossel, ProgressoCarrossel } from './CarrosselControles';
+import { clinica } from '../data/clinica';
 import imgFaceta from '../assets/lente_1.webp';
 import imgClareamento from '../assets/clareamentoz1.webp';
 import imgLimpeza from '../assets/limpeza3s.webp';
@@ -38,15 +39,16 @@ const servicos = [
     pagina: '/servicos/urgencia-odontologica/',
     description: 'Atendimento de urgência 24 horas e resolução de imprevistos dentais.',
     image: imgEmergencia,
+    ligar: true, // quem está com dor não preenche formulário: o botão liga direto
     prefill: {
       servico: 'Emergência',
-      mensagem: 'Olá! Estou com uma emergência odontológica. Gostaria de saber sobre a disponibilidade imediata e desejo agendar um horário o quanto antes.'
+      mensagem: 'Olá! Estou com uma emergência odontológica e preciso de atendimento.'
     }
   },
   {
     title: 'Limpeza Profissional',
     pagina: '/servicos/limpeza-dental/',
-    description: 'Higienização completa e preventiva para remoção de placa e tártaro, garantindo a saúde duradoura da sua boca.',
+    description: 'Higienização completa e preventiva para remoção de placa e tártaro, ajudando a manter a saúde da sua boca.',
     image: imgLimpeza,
     prefill: {
       servico: 'Limpeza',
@@ -110,7 +112,7 @@ function CardServico({ item, numero }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: Math.min(numero - 1, 3) * 0.08 }}
-      className={`group snap-start shrink-0 w-[80%] sm:w-[48%] md:w-[calc((100%-40px)/2.5)] lg:w-[calc((100%-60px)/3.5)] xl:w-[calc((100%-80px)/4.5)] flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)]`}
+      className={`group snap-start shrink-0 w-[72%] sm:w-[48%] md:w-[calc((100%-40px)/2.5)] lg:w-[calc((100%-60px)/3.5)] xl:w-[calc((100%-80px)/4.5)] flex flex-col bg-white rounded-[28px] border border-[#EFE4DE] shadow-[0_24px_50px_-32px_rgba(42,10,16,0.45)] overflow-hidden transition-all duration-500 md:hover:shadow-[0_34px_60px_-30px_rgba(42,10,16,0.5)]`}
     >
       <div className="relative overflow-hidden aspect-[4/3]">
         <img
@@ -138,16 +140,23 @@ function CardServico({ item, numero }) {
         <h3 className="font-heading font-semibold text-vinho leading-[1.1] tracking-normal mb-3 text-[26px] xl:text-[28px]">
           {item.title}
         </h3>
-        <p className="text-[15px] text-slate-500 leading-relaxed flex-grow">{item.description}</p>
+        <p className="text-[14px] md:text-[15px] text-slate-500 leading-relaxed flex-grow">{item.description}</p>
         <div className="mt-6 pt-5 border-t border-[#F1E8E3] flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={() => handleAgendar(item.prefill)}
-            className="btn-gold w-full py-3.5 !text-[11px]"
-          >
-            Agendar avaliação
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          {item.ligar ? (
+            <a href={`tel:+${clinica.whatsapp}`} draggable="false" className="btn-gold w-full py-3.5 !text-[11px]">
+              <Phone className="w-4 h-4" />
+              Ligar agora
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => handleAgendar(item.prefill)}
+              className="btn-gold w-full py-3.5 !text-[11px]"
+            >
+              Agendar avaliação
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
           <a
             href={item.pagina}
             draggable="false"
@@ -182,7 +191,7 @@ export default function Solutions() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-vinho leading-[1.02] mb-4"
+            className="text-[34px] md:text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-vinho leading-[1.02] mb-4"
           >
             Soluções <span className="italic font-medium text-rose-gold-dark">odontológicas</span>
           </motion.h2>

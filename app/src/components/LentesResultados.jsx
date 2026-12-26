@@ -212,7 +212,7 @@ function CasosCarrossel() {
       <div className="flex items-end justify-between gap-6 mb-6 md:mb-8">
         <div>
           <p className="eyebrow eyebrow-dark mb-4">Galeria de casos</p>
-          <h3 className="font-heading text-[34px] md:text-[44px] font-semibold text-white leading-[1.05]">
+          <h3 className="font-heading text-[28px] md:text-[44px] font-semibold text-white leading-[1.05]">
             Mais sorrisos <span className="italic font-medium text-rose-gold">transformados</span>
           </h3>
           <p className="mt-3 flex items-center gap-2 text-[13px] md:text-sm text-white/55">
@@ -232,7 +232,7 @@ function CasosCarrossel() {
           {casos.map((caso, i) => (
             <figure
               key={caso.src}
-              className="group relative shrink-0 snap-start w-[82%] sm:w-[46%] lg:w-[calc((100%-60px)/3.5)] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
+              className="group relative shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-[calc((100%-60px)/3.5)] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
             >
               <img
                 src={caso.src}
@@ -284,7 +284,7 @@ export default function LentesResultados() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-[42px] lg:text-[58px] xl:text-[64px] font-semibold text-white leading-[1.02] mb-5"
+            className="text-[34px] md:text-[42px] lg:text-[58px] xl:text-[64px] font-semibold text-white leading-[1.02] mb-5"
           >
             Sorrisos que <span className="italic font-medium text-rose-gold">falam por si.</span>
           </motion.h2>
@@ -293,7 +293,7 @@ export default function LentesResultados() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-[15px] md:text-lg text-white/65 leading-relaxed"
+            className="text-[14px] md:text-lg text-white/65 leading-relaxed"
           >
             Casos reais de pacientes da Dra. Kamille. Arraste a imagem para comparar o antes e o depois.
           </motion.p>

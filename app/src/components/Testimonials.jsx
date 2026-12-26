@@ -10,6 +10,7 @@ export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoplayActive, setIsAutoplayActive] = useState(true);
   const isHoveredRef = useRef(false);
+  const retomarEmRef = useRef(0); // depois do toque, espera a rolagem do dedo terminar
   const itemWidthRef = useRef(0);
   const scrollSpeed = 0.6; // Speed in pixels per frame
 
@@ -74,11 +75,12 @@ export default function Testimonials() {
     let animationFrameId;
     const scrollContainer = scrollRef.current;
     if (!scrollContainer) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const animate = () => {
       if (!isAutoplayActive) return;
 
-      if (!isHoveredRef.current) {
+      if (!isHoveredRef.current && performance.now() > retomarEmRef.current) {
         if (itemWidthRef.current === 0) {
           updateItemWidth();
         }
@@ -97,9 +99,15 @@ export default function Testimonials() {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(animate);
+    // Só anda enquanto a seção está na tela: fora dela gastava bateria e travava a rolagem do celular
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrameId);
+      if (entry.isIntersecting) animationFrameId = requestAnimationFrame(animate);
+    });
+    observer.observe(scrollContainer);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, [isAutoplayActive, updateItemWidth]);
@@ -113,12 +121,18 @@ export default function Testimonials() {
       isHoveredRef.current = false;
     };
 
+    const handleTouchEnd = () => {
+      isHoveredRef.current = false;
+      retomarEmRef.current = performance.now() + 2500;
+    };
+
     const el = scrollRef.current;
     if (el) {
       el.addEventListener('mouseenter', handleMouseEnter);
       el.addEventListener('mouseleave', handleMouseLeave);
       el.addEventListener('touchstart', handleMouseEnter, { passive: true });
-      el.addEventListener('touchend', handleMouseLeave, { passive: true });
+      el.addEventListener('touchend', handleTouchEnd, { passive: true });
+      el.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     }
 
     return () => {
@@ -126,7 +140,8 @@ export default function Testimonials() {
         el.removeEventListener('mouseenter', handleMouseEnter);
         el.removeEventListener('mouseleave', handleMouseLeave);
         el.removeEventListener('touchstart', handleMouseEnter);
-        el.removeEventListener('touchend', handleMouseLeave);
+        el.removeEventListener('touchend', handleTouchEnd);
+        el.removeEventListener('touchcancel', handleTouchEnd);
       }
     };
   }, []);
@@ -186,7 +201,7 @@ export default function Testimonials() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[40px] lg:text-[48px] xl:text-[54px] font-semibold text-vinho mb-4 md:mb-5 leading-[1.02]"
+              className="text-[33px] md:text-[40px] lg:text-[48px] xl:text-[54px] font-semibold text-vinho mb-4 md:mb-5 leading-[1.02]"
             >
               O que dizem sobre <br />
               <span className="italic font-medium text-rose-gold-dark">nosso atendimento</span>
@@ -237,7 +252,7 @@ export default function Testimonials() {
         {/* Container Scrollável */}
         <div 
           ref={scrollRef}
-          className={`flex gap-6 md:gap-8 overflow-x-auto py-10 px-6 md:px-16 hide-scrollbar ${
+          className={`flex gap-6 md:gap-8 carrossel-casos overflow-x-auto py-10 px-6 md:px-16 hide-scrollbar ${
             isAutoplayActive ? '' : 'snap-x snap-mandatory scroll-smooth'
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
@@ -245,7 +260,7 @@ export default function Testimonials() {
           {reviewsToRender.map((review, index) => (
             <div 
               key={index}
-              className="w-[85vw] sm:w-[360px] md:w-[380px] lg:w-[320px] xl:w-[340px] flex-shrink-0 snap-center bg-white p-6 md:p-7 rounded-[28px] md:rounded-[2rem] border border-slate-100 shadow-premium hover:shadow-2xl transition-all duration-500 group flex flex-col"
+              className="w-[74vw] sm:w-[360px] md:w-[380px] lg:w-[320px] xl:w-[340px] flex-shrink-0 snap-center bg-white p-6 md:p-7 rounded-[28px] md:rounded-[2rem] border border-slate-100 shadow-premium hover:shadow-2xl transition-all duration-500 group flex flex-col"
             >
               <div className="flex items-center gap-1 mb-4 text-yellow-400">
                 <div className="flex items-center gap-1">
@@ -270,7 +285,7 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <p className="font-semibold text-vinho leading-tight">{review.author}</p>
-                  <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">{review.date}</p>
+                  <p className="text-xs text-slate-500 font-medium">Avaliação no Google</p>
                 </div>
                 <img src={logoGoogle} width={171} height={96} alt="Google" loading="lazy" decoding="async" className="h-4 w-auto ml-auto opacity-30 shrink-0" />
               </div>

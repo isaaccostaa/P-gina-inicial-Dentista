@@ -84,7 +84,7 @@ const servicos = [
       'Quem quer um sorriso mais claro antes de um evento',
       'Antes de fazer lentes em resina, para definir a cor ideal',
     ],
-    como: 'Na avaliação, a Dra. Kamille verifica a saúde dos dentes e da gengiva e indica o melhor protocolo para você: no consultório, caseiro com moldeira personalizada ou a combinação dos dois. O tratamento é acompanhado de perto para garantir resultado e conforto.',
+    como: 'Na avaliação, a Dra. Kamille verifica a saúde dos dentes e da gengiva e indica o melhor protocolo para você: no consultório, caseiro com moldeira personalizada ou a combinação dos dois. O tratamento é acompanhado de perto, com atenção à segurança e ao seu conforto.',
     faq: [
       ['Clareamento dental enfraquece os dentes?', 'Não, quando feito com acompanhamento profissional e produtos adequados. A dentista avalia antes se seus dentes e gengiva estão prontos para o clareamento.'],
       ['Clareamento causa sensibilidade?', 'Algumas pessoas sentem sensibilidade temporária durante o tratamento. Ela costuma ser leve e passageira, e a dentista orienta como controlá-la.'],
@@ -279,6 +279,8 @@ function pagina(s) {
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fontes/cormorant-italico.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
   <style>
 /* Fontes do Google (licença OFL) hospedadas no próprio site: só o subconjunto latino */
 @font-face {
@@ -354,7 +356,7 @@ function pagina(s) {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-  <link rel="stylesheet" href="/servicos/estilo.css?v=2" />
+  <link rel="stylesheet" href="/servicos/estilo.css?v=3" />
   <script src="/rastreio.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(dados)}</script>
 </head>

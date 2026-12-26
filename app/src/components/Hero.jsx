@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
 import perfilImg from '../assets/perfil-hero.webp';
+import perfilImg720 from '../assets/perfil-hero-720.webp';
 import WhatsAppIcon from './WhatsAppIcon';
 import logo from '../assets/logo-kv.webp';
 
@@ -24,12 +25,19 @@ function AnimatedCounter({ from, to, duration = 2 }) {
   return <span ref={ref}>{count.toLocaleString('pt-BR')}</span>;
 }
 
+// As duas versões da foto (celular e computador) usam a mesma lista, para o navegador baixar um arquivo só
+const fotoResponsiva = {
+  src: perfilImg,
+  srcSet: `${perfilImg720} 720w, ${perfilImg} 1100w`,
+  sizes: '(max-width: 767px) 92vw, 42vw',
+};
+
 export default function Hero() {
   return (
     <>
       {/* MOBILE HERO (Visible only on screens < 768px - Clean, Elegant & Institutional) */}
       <section 
-        className="md:hidden pt-28 pb-10 flex flex-col w-full relative overflow-hidden"
+        className="md:hidden pt-12 pb-8 flex flex-col w-full relative overflow-hidden"
         style={{
           background: 'linear-gradient(180deg, #1D0509 0%, #24060B 45%, #2B0810 100%)'
         }}
@@ -44,14 +52,14 @@ export default function Hero() {
             initial={{ scale: 0.95 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-full flex justify-center mb-10"
+            className="w-full flex justify-center mb-7"
           >
             <img
               src={logo}
               width={600}
               height={210}
               alt="Dra. Kamille Gallego Vieira"
-              className="w-[250px] max-w-[80%] mx-auto object-contain"
+              className="w-[200px] max-w-[70%] mx-auto object-contain"
             />
           </motion.div>
 
@@ -60,7 +68,7 @@ export default function Hero() {
             initial={{ y: 20 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="font-heading text-[44px] font-semibold text-white leading-[1.02] text-center mb-6"
+            className="font-heading text-[38px] font-semibold text-white leading-[1.02] text-center mb-6"
           >
             Transformando <br />
             sorrisos <br />
@@ -88,7 +96,7 @@ export default function Hero() {
           >
             <a
               href="#secao-agendamento"
-              className="btn-gold w-full max-w-xs px-6 py-5"
+              className="btn-gold w-full max-w-[280px] px-6 py-4"
             >
               <WhatsAppIcon className="w-5 h-5" />
               Agendar avaliação
@@ -104,7 +112,7 @@ export default function Hero() {
           >
             <div className="relative w-full rounded-[2.5rem] overflow-hidden">
               <img
-                src={perfilImg}
+                {...fotoResponsiva}
               width={1100}
               height={1451}
                 alt="Dra. Kamille Gallego Vieira, dentista em São Carlos"
@@ -144,7 +152,7 @@ export default function Hero() {
         {/* Foto da doutora em painel à direita, com borda reta e fio claro (sem esfumado lateral) */}
         <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[42%] lg:w-[36%] z-0 overflow-hidden border-l border-white/10">
           <img
-            src={perfilImg}
+            {...fotoResponsiva}
               width={1100}
               height={1451}
             alt="Dra. Kamille Gallego Vieira, dentista em São Carlos"
@@ -195,7 +203,7 @@ export default function Hero() {
                   initial={{ y: 20 }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, delay: 0.2 }}
-                  className="text-[15px] lg:text-base xl:text-lg text-white/75 lg:text-white/70 max-w-lg mb-8 lg:mb-10 leading-relaxed"
+                  className="text-[14px] md:text-[15px] lg:text-base xl:text-lg text-white/75 lg:text-white/70 max-w-lg mb-8 lg:mb-10 leading-relaxed"
                 >
                   Seu sorriso merece <strong>cuidado, atenção e confiança.</strong> Mais do que transformar sorrisos, meu propósito é devolver <strong>autoestima e segurança</strong> através de tratamentos odontológicos completos e humanizados.
                 </motion.p>

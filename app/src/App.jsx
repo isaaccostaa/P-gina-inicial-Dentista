@@ -118,7 +118,7 @@ function App() {
       {/* Faixa do topo: leva quem está com dor direto para a página de urgência */}
       <a
         href="/servicos/urgencia-odontologica/"
-        className="relative z-10 flex items-center justify-center gap-2 min-h-11 px-4 bg-rose-gold text-vinho text-[12px] font-bold uppercase tracking-[0.18em] hover:bg-rose-gold-light transition-colors"
+        className="relative z-10 flex items-center justify-center gap-2 min-h-[44px] px-4 bg-rose-gold text-vinho text-[12px] font-bold uppercase tracking-[0.18em] hover:bg-rose-gold-light transition-colors"
       >
         Urgência 24 horas
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

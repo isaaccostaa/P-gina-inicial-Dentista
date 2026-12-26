@@ -52,10 +52,10 @@ export default function Footer() {
             >
               Canais de Atendimento
             </motion.div>
-            <h2 className="text-[42px] md:text-[64px] font-semibold mb-6 md:mb-8 leading-[1.05]">
+            <h2 className="text-[34px] md:text-[64px] font-semibold mb-6 md:mb-8 leading-[1.05]">
               Fale <span className="italic font-medium text-rose-gold">conosco</span>
             </h2>
-            <p className="text-[16px] md:text-lg text-white/70 mb-8 md:mb-10 max-w-xl leading-relaxed">
+            <p className="text-[15px] md:text-lg text-white/70 mb-8 md:mb-10 max-w-xl leading-relaxed">
               Estamos prontos para tirar suas dúvidas e agendar sua transformação. Escolha o canal de sua preferência.
             </p>
             {/* No desktop preenche a coluna ao lado dos cartões; no celular o cartão do WhatsApp já fica logo abaixo */}
@@ -84,7 +84,7 @@ export default function Footer() {
                 <img src={logowhats} alt="" loading="lazy" decoding="async" className="w-8 h-8 object-contain" />
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-1">WhatsApp</h3>
-              <p className="text-white/60 text-[15px] md:text-base">{clinica.telefoneExibicao}</p>
+              <p className="text-white/60 text-[14px] md:text-base">{clinica.telefoneExibicao}</p>
             </a>
 
             {/* Card Instagram */}
@@ -98,7 +98,7 @@ export default function Footer() {
                 <img src={logoinsta} alt="" loading="lazy" decoding="async" className="w-9 h-9 object-contain" />
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-1">Instagram</h3>
-              <p className="text-white/60 text-[15px] md:text-base">{clinica.instagramUsuario}</p>
+              <p className="text-white/60 text-[14px] md:text-base">{clinica.instagramUsuario}</p>
             </a>
 
             {/* Card Endereço */}

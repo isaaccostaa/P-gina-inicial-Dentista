@@ -26,7 +26,7 @@ export default function Transformations() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-white mb-4 md:mb-6 leading-[1.02]"
+            className="text-[34px] md:text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-white mb-4 md:mb-6 leading-[1.02]"
           >
             Transformações <br />
             <span className="italic font-medium text-rose-gold">em detalhes</span>

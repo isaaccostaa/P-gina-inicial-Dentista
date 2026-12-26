@@ -116,7 +116,7 @@ export default function Scheduling() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-white mb-4 md:mb-6 leading-[1.02]"
+                className="text-[34px] md:text-[42px] lg:text-[56px] xl:text-[64px] font-semibold text-white mb-4 md:mb-6 leading-[1.02]"
               >
                 Pronto para o <br />
                 <span className="italic font-medium text-rose-gold">seu novo sorriso?</span>
@@ -125,7 +125,7 @@ export default function Scheduling() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-[15px] md:text-lg text-slate-400 font-medium"
+                className="text-[14px] md:text-lg text-slate-400 font-medium"
               >
                 Preencha os dados abaixo e continue a conversa direto no WhatsApp.
               </motion.p>

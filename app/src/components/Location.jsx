@@ -59,7 +59,7 @@ export default function Location() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-[40px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.05] mb-4 md:mb-6"
+            className="text-[33px] md:text-[40px] lg:text-[52px] xl:text-[60px] font-semibold text-white leading-[1.05] mb-4 md:mb-6"
           >
             Venha nos fazer <span className="italic font-medium text-rose-gold">uma visita</span>
           </motion.h2>
@@ -68,7 +68,7 @@ export default function Location() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-[15px] md:text-lg text-white/70 leading-relaxed"
+            className="text-[14px] md:text-lg text-white/70 leading-relaxed"
           >
             Atendimento no {clinica.local}, em São Carlos: um ambiente moderno e planejado para uma experiência leve, organizada e acolhedora.
           </motion.p>
@@ -119,7 +119,7 @@ export default function Location() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-gold">Local</p>
-                  <p className="text-white text-[15px] mt-1">{clinica.local}</p>
+                  <p className="text-white text-[14px] md:text-[15px] mt-1">{clinica.local}</p>
                 </div>
               </div>
 
@@ -129,7 +129,7 @@ export default function Location() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-gold">Endereço</p>
-                  <p className="text-white/80 text-[15px] mt-1 leading-relaxed">
+                  <p className="text-white/80 text-[14px] md:text-[15px] mt-1 leading-relaxed">
                     {clinica.rua}<br />
                     {clinica.bairro}<br />
                     {clinica.cidade}, {clinica.cep}
@@ -143,7 +143,7 @@ export default function Location() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-gold">Horário</p>
-                  <p className="text-white text-[15px] mt-1">Aberto 24 horas</p>
+                  <p className="text-white text-[14px] md:text-[15px] mt-1">Aberto 24 horas</p>
                 </div>
               </div>
 
